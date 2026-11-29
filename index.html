@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramkumar K — Mechanical Engineering Portfolio | CAD · CAE · R&D · Robotics · Edge AI</title>
+  <meta name="description" content="Interactive Mechanical Engineering Portfolio of Ramkumar Kanthasamy (PSG College of Technology) — e-BAJA Vehicle Systems & CAE, EV Battery Impact Shield, IIT Madras DMA Research, ZF Wind Power Robotics, and AssemblyGuard Edge AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #080d16;
+      --bg-elev: #0f172a;
+      --bg-card: #131d31;
+      --bg-card-hover: #18253e;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-bright: #f8fafc;
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.12);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --crimson: #f43f5e;
+      --crimson-soft: rgba(244, 63, 94, 0.12);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.12);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --grid-line: rgba(56, 189, 248, 0.045);
+      --radius: 14px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --border: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(2, 132, 199, 0.4);
+      --text: #1e293b;
+      --text-muted: #475569;
+      --text-bright: #0f172a;
+      --cyan: #0284c7;
+      --cyan-soft: rgba(2, 132, 199, 0.09);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.1);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.1);
+      --crimson: #e11d48;
+      --crimson-soft: rgba(225, 29, 72, 0.1);
+      --violet: #7c3aed;
+      --violet-soft: rgba(124, 58, 237, 0.1);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --grid-line: rgba(2, 132, 199, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: var(--text);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* NAV */
+    .topnav {
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(8, 13, 22, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="light"] .topnav { background: rgba(255, 255, 255, 0.9); }
+    .nav-inner {
+      max-width: 1260px; margin: 0 auto; padding: 12px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-bright); }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--cyan), #2563eb);
+      display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #fff;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.3);
+    }
+    .brand-title { font-weight: 700; font-size: 15px; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); display: block; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-muted); font-size: 12.5px; font-weight: 500;
+      padding: 6px 10px; border-radius: 8px; transition: all 0.18s;
+    }
+    .nav-links a:hover { color: var(--text-bright); background: var(--cyan-soft); }
+    .nav-actions { display: flex; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: 9px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+      transition: all 0.18s; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--cyan); color: var(--text-bright); transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border-color: transparent;
+    }
+    .btn-primary:hover { filter: brightness(1.1); color: #fff; }
+
+    /* CONTAINER */
+    .container { max-width: 1260px; margin: 0 auto; padding: 28px 22px 80px; }
+
+    /* HERO */
+    .hero {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 34px 32px;
+      box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .hero::before {
+      content: ""; position: absolute; top: -110px; right: -110px; width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.16), transparent 68%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap;
+    }
+    .hero-left { flex: 1 1 560px; }
+    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+    }
+    .pill.cyan { color: var(--cyan); background: var(--cyan-soft); border-color: rgba(56,189,248,0.28); }
+    .pill.emerald { color: var(--emerald); background: var(--emerald-soft); border-color: rgba(16,185,129,0.28); }
+    .pill.amber { color: var(--amber); background: var(--amber-soft); border-color: rgba(245,158,11,0.28); }
+    .pill.crimson { color: var(--crimson); background: var(--crimson-soft); border-color: rgba(244,63,94,0.3); }
+    .pill.violet { color: var(--violet); background: var(--violet-soft); border-color: rgba(167,139,250,0.3); }
+
+    h1 {
+      font-size: clamp(28px, 3.8vw, 42px); font-weight: 800; color: var(--text-bright);
+      letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 10px;
+    }
+    .hero-subtitle {
+      font-size: 15.5px; color: var(--text-muted); max-width: 720px; margin-bottom: 18px;
+    }
+    .hero-subtitle strong { color: var(--text-bright); font-weight: 600; }
+
+    .hero-kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
+      margin-top: 18px;
+    }
+    .kpi {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .kpi-val { font-size: 20px; font-weight: 800; color: var(--text-bright); line-height: 1.15; }
+    .kpi-lbl { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+    /* HERO VISUAL STRIP */
+    .hero-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px;
+    }
+    @media (max-width: 900px) { .hero-strip { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .hero-strip { grid-template-columns: 1fr; } }
+    .hero-thumb {
+      position: relative; border-radius: 13px; overflow: hidden;
+      border: 1px solid var(--border); background: #0a101d;
+      cursor: pointer; height: 156px; group: true;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .hero-thumb:hover { transform: translateY(-3px); border-color: var(--cyan); }
+    .hero-thumb img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.35s ease;
+    }
+    .hero-thumb:hover img { transform: scale(1.05); }
+    .hero-thumb-cap {
+      position: absolute; inset: auto 0 0 0;
+      padding: 26px 12px 10px;
+      background: linear-gradient(transparent, rgba(5, 9, 18, 0.92) 55%);
+      color: #f8fafc;
+    }
+    .hero-thumb-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #38bdf8; font-weight: 700; }
+    .hero-thumb-title { font-size: 12.5px; font-weight: 700; line-height: 1.25; }
+
+    /* ROLE LENS BAR */
+    .lens-bar {
+      background: var(--bg-elev); border: 1px solid var(--border-strong);
+      border-radius: 16px; padding: 16px 20px; margin-bottom: 26px;
+      box-shadow: var(--shadow);
+    }
+    .lens-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .lens-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); }
+    .lens-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+    .lens-btn {
+      padding: 7px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--text-muted); font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: all 0.18s;
+    }
+    .lens-btn:hover { border-color: var(--cyan); color: var(--text-bright); }
+    .lens-btn.active {
+      background: var(--cyan-soft); border-color: var(--cyan); color: var(--cyan);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+    .lens-pitch {
+      font-size: 13.5px; color: var(--text); background: var(--bg-card);
+      border-left: 3px solid var(--cyan); padding: 10px 14px; border-radius: 0 10px 10px 0;
+    }
+
+    /* PROJECT SECTION */
+    #projects-container { display: flex; flex-direction: column; gap: 28px; }
+    .project-card {
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 20px; padding: 26px 26px 24px; box-shadow: var(--shadow);
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .project-card.highlighted {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2), var(--shadow);
+    }
+    .proj-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; flex-wrap: wrap;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
+    }
+    .proj-title-wrap { display: flex; align-items: center; gap: 14px; }
+    .proj-logo {
+      width: 54px; height: 54px; border-radius: 12px; object-fit: contain;
+      background: #ffffff; padding: 4px; border: 1px solid var(--border); flex-shrink: 0;
+    }
+    .proj-num {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--cyan);
+      text-transform: uppercase; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .proj-title { font-size: clamp(20px, 2.3vw, 26px); font-weight: 800; color: var(--text-bright); letter-spacing: -0.02em; }
+    .proj-meta { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
+    .proj-tools { display: flex; gap: 6px; flex-wrap: wrap; max-width: 440px; justify-content: flex-end; }
+    .tool-chip {
+      font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 7px;
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);
+    }
+
+    /* TABS */
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn {
+      padding: 7px 13px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--text-muted); font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--text-bright); border-color: var(--cyan); }
+    .tab-btn.active { background: var(--cyan-soft); color: var(--cyan); border-color: var(--cyan); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* GRID HELPERS */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 920px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 18px;
+    }
+    .panel h3 {
+      font-size: 13.5px; font-weight: 700; color: var(--text-bright);
+      margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .panel p, .panel li { font-size: 13px; color: var(--text-muted); }
+    .panel ul { padding-left: 17px; display: flex; flex-direction: column; gap: 6px; }
+    .panel strong { color: var(--text-bright); }
+
+    .callout {
+      border-radius: 11px; padding: 11px 14px; font-size: 12.5px; margin-top: 12px;
+      border: 1px solid var(--border); background: var(--bg-elev);
+    }
+    .callout.emerald { border-left: 3px solid var(--emerald); background: var(--emerald-soft); color: var(--text); }
+    .callout.amber { border-left: 3px solid var(--amber); background: var(--amber-soft); color: var(--text); }
+    .callout.crimson { border-left: 3px solid var(--crimson); background: var(--crimson-soft); color: var(--text); }
+    .callout.cyan { border-left: 3px solid var(--cyan); background: var(--cyan-soft); color: var(--text); }
+
+    /* TABLES */
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 8px 11px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: rgba(148, 163, 184, 0.08); color: var(--text-bright); font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:last-child td { border-bottom: none; }
+    .status-pass { color: var(--emerald); font-weight: 700; }
+    .status-fail { color: var(--crimson); font-weight: 700; }
+    .status-warn { color: var(--amber); font-weight: 700; }
+
+    /* CHARTS */
+    .chart-box { position: relative; height: 265px; width: 100%; }
+
+    /* GALLERY */
+    .gallery-section {
+      margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border);
+    }
+    .gallery-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .gallery-title {
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--cyan); display: flex; align-items: center; gap: 8px;
+    }
+    .gallery-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+    .g-filter {
+      font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted);
+      cursor: pointer; transition: all 0.15s;
+    }
+    .g-filter.active, .g-filter:hover { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-soft); }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px;
+    }
+    .gallery-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 720px) { .gallery-grid.cols-2 { grid-template-columns: 1fr; } }
+
+    .fig-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; cursor: zoom-in; display: flex; flex-direction: column;
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+    }
+    .fig-card:hover {
+      transform: translateY(-2px); border-color: var(--cyan);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+    .fig-card.hidden { display: none; }
+    .fig-img-wrap {
+      height: 152px; background: #0a101d; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fig-img-wrap.tall { height: 220px; }
+    .fig-img-wrap.light-bg { background: #ffffff; padding: 6px; }
+    .fig-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .fig-img-wrap.contain img { object-fit: contain; }
+    .fig-zoom-badge {
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(8, 13, 22, 0.78); color: #f8fafc; font-size: 10px; font-weight: 600;
+      padding: 3px 7px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.18);
+      opacity: 0; transition: opacity 0.18s;
+    }
+    .fig-card:hover .fig-zoom-badge { opacity: 1; }
+    .fig-cap {
+      padding: 9px 11px; border-top: 1px solid var(--border);
+    }
+    .fig-cap-title { font-size: 12px; font-weight: 700; color: var(--text-bright); line-height: 1.3; }
+    .fig-cap-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; line-height: 1.35; }
+
+    /* SHIELD STACK INTERACTIVE */
+    .stack-container { display: flex; flex-direction: column; gap: 6px; }
+    .stack-layer {
+      border-radius: 9px; padding: 10px 14px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      border: 1px solid transparent; transition: all 0.18s; font-size: 12.5px; font-weight: 600;
+    }
+    .stack-layer:hover { transform: translateX(4px); }
+    .stack-layer.active { box-shadow: 0 0 0 2px var(--cyan); }
+    .l-ppgf { background: linear-gradient(90deg, rgba(56,189,248,0.22), rgba(56,189,248,0.08)); color: var(--text-bright); border-color: rgba(56,189,248,0.35); }
+    .l-dp980 { background: linear-gradient(90deg, rgba(244,63,94,0.24), rgba(244,63,94,0.08)); color: var(--text-bright); border-color: rgba(244,63,94,0.4); }
+    .l-hc { background: linear-gradient(90deg, rgba(245,158,11,0.24), rgba(245,158,11,0.08)); color: var(--text-bright); border-color: rgba(245,158,11,0.4); }
+    .l-mpp { background: linear-gradient(90deg, rgba(167,139,250,0.24), rgba(167,139,250,0.08)); color: var(--text-bright); border-color: rgba(167,139,250,0.4); }
+    .l-air { background: repeating-linear-gradient(45deg, rgba(16,185,129,0.08), rgba(16,185,129,0.08) 8px, transparent 8px, transparent 16px); color: var(--emerald); border: 1px dashed var(--emerald); }
+    .l-cells { background: rgba(148,163,184,0.14); color: var(--text-muted); border-color: var(--border); }
+
+    /* ZF SVG */
+    .svg-box {
+      background: #0b1220; border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      overflow-x: auto;
+    }
+    [data-theme="light"] .svg-box { background: #0f172a; }
+    .zf-node { cursor: pointer; transition: filter 0.15s; }
+    .zf-node:hover { filter: brightness(1.22); }
+
+    /* ASSEMBLYGUARD SIMULATOR */
+    .sim-strip {
+      display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; margin: 12px 0;
+    }
+    .sim-cell {
+      height: 36px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--bg-elev);
+    }
+    .sim-cell.ok { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+    .sim-cell.miss { background: var(--crimson-soft); border-color: var(--crimson); color: var(--crimson); }
+    .sim-cell.extra { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+
+    .terminal {
+      background: #060a12; color: #cbd5e1; border: 1px solid rgba(56,189,248,0.22);
+      border-radius: 10px; padding: 12px; font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px; line-height: 1.55; max-height: 185px; overflow-y: auto;
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(3, 7, 15, 0.94); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-dialog {
+      max-width: 1120px; width: 100%; max-height: 92vh;
+      display: flex; flex-direction: column; gap: 12px; align-items: center;
+    }
+    .lb-topbar {
+      width: 100%; display: flex; justify-content: space-between; align-items: center; color: #e2e8f0;
+    }
+    .lb-counter { font-size: 12px; color: #94a3b8; }
+    .lb-img-box {
+      position: relative; width: 100%; display: flex; align-items: center; justify-content: center;
+      max-height: 74vh;
+    }
+    .lb-img-box img {
+      max-width: 100%; max-height: 74vh; object-fit: contain; border-radius: 10px;
+      border: 1px solid rgba(148,163,184,0.25); background: #0f172a;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .lb-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(15, 23, 42, 0.85); color: #fff; font-size: 20px; cursor: pointer;
+      display: grid; place-items: center; transition: background 0.15s;
+    }
+    .lb-nav:hover { background: #0284c7; }
+    .lb-prev { left: 10px; }
+    .lb-next { right: 10px; }
+    .lb-caption {
+      text-align: center; max-width: 820px;
+    }
+    .lb-cap-title { font-size: 15px; font-weight: 700; color: #f8fafc; }
+    .lb-cap-desc { font-size: 13px; color: #94a3b8; margin-top: 3px; }
+
+    /* MODAL */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 950;
+      background: rgba(3, 7, 15, 0.84); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      max-width: 720px; width: 100%; max-height: 88vh; overflow-y: auto;
+      background: var(--bg-elev); border: 1px solid var(--border-strong);
+      border-radius: 18px; padding: 24px; box-shadow: var(--shadow);
+    }
+
+    footer {
+      margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      font-size: 12.5px; color: var(--text-muted);
+    }
+
+    @media print {
+      .topnav, .lens-bar, .gallery-filters, .no-print { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+      .project-card, .hero, .panel { box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <nav class="topnav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <div class="brand-mark mono">RK</div>
+        <div>
+          <span class="brand-title">Ramkumar Kanthasamy</span>
+          <span class="brand-sub">B.E. Mechanical (Sandwich) · PSG College of Technology</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#proj-ebaja">e-BAJA</a>
+        <a href="#proj-shield">EV Battery Shield</a>
+        <a href="#proj-iitm">IITM DMA</a>
+        <a href="#proj-zf">ZF Robotics</a>
+        <a href="#proj-ag">AssemblyGuard</a>
+        <a href="#standards">Standards</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn" id="btn-theme" title="Toggle Dark/Light Theme">☀ Light</button>
+        <button class="btn" id="btn-guide">🎯 Interview Mode</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨 Print / PDF</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-top">
+        <div class="hero-left">
+          <div class="badge-row">
+            <span class="pill cyan">Technical Director &amp; CAD/CAE Lead — PSG E-BAJA</span>
+            <span class="pill emerald">IIT Madras Summer Research Intern</span>
+            <span class="pill amber">ZF Wind Power Automation Intern</span>
+            <span class="pill violet">ICIDTSM 2026 (IIT Madras) Presenter</span>
+          </div>
+          <h1>Physics-Driven Mechanical Engineering — From Multiphysics CAE to Hardware &amp; Edge AI.</h1>
+          <p class="hero-subtitle">
+            I engineer across the complete V-model: <strong>first-principles hand calculations, nonlinear FEA/CFD (ANSYS &amp; Abaqus/Explicit), experimental material testing (ASTM E8/E466/D4065), failure-driven DFMA redesign, robotic cell simulation (KUKA.Sim), and real-time Edge AI shop-floor inspection</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="hero-kpis">
+        <div class="kpi">
+          <div class="kpi-val mono" style="color:var(--cyan)">-18.7%</div>
+          <div class="kpi-lbl">e-BAJA kerb mass cut (246 → 200 kg) with +58.6% wheel torque</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val mono" style="color:var(--crimson)">3 Failures Caught</div>
+          <div class="kpi-lbl">Pre-CNC FOS &lt; 1.0 hotspots redesigned before machining</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val mono" style="color:var(--emerald)">-33.3% Areal Mass</div>
+          <div class="kpi-lbl">5-layer EV battery shield (13.09 kg/m² vs 2.5 mm DP980)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val mono" style="color:var(--amber)">2× KUKA KR 120</div>
+          <div class="kpi-lbl">Dual-robot painting cell + S7-1500 PLC &amp; Cognex 3D</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val mono" style="color:var(--violet)">₹17,300 Edge Unit</div>
+          <div class="kpi-lbl">YOLOv8 ONNX + Jetson Nano + 15-frame temporal debounce</div>
+        </div>
+      </div>
+
+      <!-- HERO REAL VISUAL STRIP -->
+      <div class="hero-strip">
+        <div class="hero-thumb" onclick="scrollToProj('proj-ebaja')">
+          <img src="assets/ebaja_e57_track.jpg" alt="Team E BAJA BHAIS E57 electric ATV on track" />
+          <div class="hero-thumb-cap">
+            <div class="hero-thumb-tag">01 · Vehicle Systems &amp; CAE</div>
+            <div class="hero-thumb-title">Team E BAJA BHAIS — Track Hardware</div>
+          </div>
+        </div>
+        <div class="hero-thumb" onclick="scrollToProj('proj-shield')">
+          <img src="assets/shield_5layer_cad.jpg" alt="SolidWorks 5-layer dual-core EV battery shield" />
+          <div class="hero-thumb-cap">
+            <div class="hero-thumb-tag">02 · Crashworthiness FEA</div>
+            <div class="hero-thumb-title">5-Layer EV Battery Impact Shield</div>
+          </div>
+        </div>
+        <div class="hero-thumb" onclick="scrollToProj('proj-zf')">
+          <img src="assets/zf_kukasim_dual_robot.jpg" alt="ZF Wind Power KUKA.Sim dual KR 120 robotic painting cell" />
+          <div class="hero-thumb-cap">
+            <div class="hero-thumb-tag">04 · Industrial Automation</div>
+            <div class="hero-thumb-title">ZF Wind Power — Dual KUKA Painting</div>
+          </div>
+        </div>
+        <div class="hero-thumb" onclick="scrollToProj('proj-ag')">
+          <img src="assets/ag_web_dashboard.jpg" alt="AssemblyGuard Edge AI Cloud Dashboard" />
+          <div class="hero-thumb-cap">
+            <div class="hero-thumb-tag">05 · Industry 4.0 Edge AI</div>
+            <div class="hero-thumb-title">AssemblyGuard — Jetson Nano Vision</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERVIEWER ROLE LENS -->
+    <section class="lens-bar">
+      <div class="lens-header">
+        <span class="lens-title">🔍 Interviewer Role Lens — Tailor Order &amp; Pitch Live</span>
+        <div class="lens-buttons">
+          <button class="lens-btn active" data-lens="all">All Works (Chronological Impact)</button>
+          <button class="lens-btn" data-lens="design">Core Design / EV / Automotive</button>
+          <button class="lens-btn" data-lens="cae">CAE / R&amp;D / Materials &amp; Simulation</button>
+          <button class="lens-btn" data-lens="mfg">Robotics / Mfg / Industry 4.0</button>
+        </div>
+      </div>
+      <div class="lens-pitch" id="lens-pitch">
+        <strong>Full-Stack Mechanical Narrative:</strong> Every project closes the loop between analytical physics, numerical simulation, and physical hardware—from catching sub-unity FOS wheel-end failures before machining on an electric ATV, to reconciling explicit FEA vs. reduced-order crash models, characterizing rubber viscoelasticity at IIT Madras, simulating a dual-KUKA cell at ZF Wind Power, and deploying an Edge AI bolt-verification system.
+      </div>
+    </section>
+
+    <!-- PROJECTS CONTAINER -->
+    <div id="projects-container">
+
+      <!-- ==================== PROJECT 01: E-BAJA ==================== -->
+      <article class="project-card" id="proj-ebaja" data-id="ebaja">
+        <div class="proj-head">
+          <div class="proj-title-wrap">
+            <img class="proj-logo" src="assets/ebaja_logo.png" alt="Team E BAJA BHAIS Emblem" />
+            <div>
+              <div class="proj-num">
+                <span>Project 01 · Collegiate EV Motorsport</span>
+                <span class="pill cyan">Technical Director &amp; CAD/CAE Lead</span>
+              </div>
+              <h2 class="proj-title">Team E BAJA BHAIS (ID 272061) — Systems Design &amp; Multiphysics CAE</h2>
+              <div class="proj-meta">BAJA SAEINDIA Electric ATV · PSG College of Technology · 2026 RCA Audit → 2027 Prototype</div>
+            </div>
+          </div>
+          <div class="proj-tools">
+            <span class="tool-chip">SOLIDWORKS</span>
+            <span class="tool-chip">CATIA V5</span>
+            <span class="tool-chip">ANSYS Mechanical</span>
+            <span class="tool-chip">ANSYS Fluent</span>
+            <span class="tool-chip">KISSsoft</span>
+            <span class="tool-chip">Lotus Shark</span>
+            <span class="tool-chip">MATLAB/Simulink</span>
+            <span class="tool-chip">DFMEA / DVP&amp;R</span>
+          </div>
+        </div>
+
+        <div class="tabs" data-tab-group="ebaja">
+          <button class="tab-btn active" data-tab="ebaja-fail">1. Failure-Driven Redesign (FOS)</button>
+          <button class="tab-btn" data-tab="ebaja-cage">2. Roll Cage &amp; Ergonomics</button>
+          <button class="tab-btn" data-tab="ebaja-pt">3. 360° Gearbox &amp; Simulink</button>
+          <button class="tab-btn" data-tab="ebaja-cfd">4. Brakes &amp; Firewall CFD</button>
+          <button class="tab-btn" data-tab="ebaja-rca">5. 2026→2027 RCA &amp; Sustainability</button>
+        </div>
+
+        <!-- TAB 1: FAILURES -->
+        <div class="tab-panel active" id="ebaja-fail">
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Wheel-End FOS Audit Across 14 Load Cases <span class="pill crimson">3 Failures Caught Pre-CNC</span></h3>
+              <div class="chart-box"><canvas id="chart-ebaja-fos"></canvas></div>
+              <div class="callout crimson">
+                <strong>Engineering Judgment:</strong> FEA was used to <em>discover</em> weak regions rather than rubber-stamp CAD. Three bending-dominated features returned FOS &lt; 1.0 before machining—steering arm curb strike (<strong>0.64</strong>), front hub cornering (<strong>0.35</strong>), and rear hub spline-neck cornering (<strong>0.56</strong>).
+              </div>
+            </div>
+            <div class="panel">
+              <h3>Experimental Material Inputs &amp; Redesign Actions</h3>
+              <ul>
+                <li><strong>ASTM E8 Tensile &amp; ASTM E466 Fatigue (R = −1):</strong> Characterized AISI 4130 (σ<sub>y</sub> = 435 MPa), 20MnCr5 (σ<sub>y</sub> = 850 MPa), Al 7075-T6 (σ<sub>y</sub> = 503 MPa, ρ = 2.81 g/cm³), and Al 6061-T6 (σ<sub>y</sub> = 276 MPa, ρ = 2.70 g/cm³).</li>
+                <li><strong>Hub Upgrade Decision:</strong> Switching hubs from Al 6061-T6 → Al 7075-T6 delivers <strong>+82% yield strength</strong> and markedly higher S–N endurance for only a <strong>+4% density penalty</strong>, combined with thickened flanges/spline necks and larger stud fillets.</li>
+                <li><strong>DFMA &amp; Lightweighting:</strong> Rear upright passed every case at FOS 8.6–15 (infinite 10<sup>8</sup>-cycle launch fatigue)—flagged as the top topology-optimization/pocketing target. Front upright redesigned for exactly <strong>2 CNC setups</strong>.</li>
+              </ul>
+              <div class="callout emerald">
+                <strong>2026 → 2027 Vehicle Gain:</strong> Kerb mass 246 → <strong>200 kg (-18.7%)</strong> · Peak wheel torque 431 → <strong>684 N·m (+58.6%)</strong> · Stopping distance 7.2 → <strong>4.0 m (-44.4%)</strong> · DFMEA/PFMEA RPNs dropped from <strong>72–200 → 24–48</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: ROLL CAGE -->
+        <div class="tab-panel" id="ebaja-cage">
+          <div class="grid-2">
+            <div class="panel">
+              <h3>AISI 4130 Roll Cage — Yield-Based Validation (σ<sub>y</sub> = 435 MPa)</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Load Case</th><th>Applied Load</th><th>σ<sub>vM</sub> (MPa)</th><th>Def. (mm)</th><th>FOS (Yield)</th></tr></thead>
+                  <tbody>
+                    <tr><td>Front Impact</td><td>22,850 N</td><td>301.15</td><td>5.09</td><td class="status-pass">1.44</td></tr>
+                    <tr><td>Rear Impact</td><td>22,850 N</td><td>205.28</td><td>6.24</td><td class="status-pass">2.12</td></tr>
+                    <tr><td>Side Impact</td><td>2,800 N</td><td>182.28</td><td>4.34</td><td class="status-pass">2.39</td></tr>
+                    <tr><td>Rollover</td><td>8,240 N</td><td>126.28</td><td>3.24</td><td class="status-pass">3.45</td></tr>
+                    <tr><td>Front Bump</td><td>8,250 N</td><td>381.28</td><td>4.44</td><td class="status-warn">1.14</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout cyan">
+                <strong>Modeling Note:</strong> Idealized as 1D circular hollow beam elements (29.2 × 1.65 mm primary, 1 mm mesh) to capture global spaceframe stiffness accurately. Always evaluated against <strong>yield strength (435 MPa)</strong> rather than UTS for ductile crashworthiness.
+              </div>
+            </div>
+            <div class="panel">
+              <h3>Anthropometrics, Packaging &amp; Suspension Kinematics</h3>
+              <ul>
+                <li><strong>CATIA V5 + 1:1 PVC Mockup:</strong> Validated 95th-percentile male clearance, binocular vision cones, and kill-switch reach; eliminated 2026 knee-SIM interference (<strong>RULA = 2</strong>, <strong>REBA = 3</strong>).</li>
+                <li><strong>Lotus Shark Kinematics:</strong> Front unequal SLA double wishbone (MR = 0.70, f<sub>n</sub> = 1.55 Hz) + rear inverted upper H-arm with single camber link (MR = 0.60, f<sub>n</sub> = 2.33 Hz).</li>
+                <li><strong>Handling Balance:</strong> Forward-sloping roll axis (+1.38°) induces controllable oversteer (K<sub>us</sub> = −0.036 deg/g) with <strong>83.68% Ackermann</strong>, <strong>1.50 m</strong> turning radius, and 0.006 deg/mm bump steer.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: POWERTRAIN -->
+        <div class="tab-panel" id="ebaja-pt">
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Full 360° Helical Gearbox Contact FEA (8.00:1, 20MnCr5)</h3>
+              <ul>
+                <li><strong>Two-Stage Synthesis:</strong> Stage 1 (25T/63T, m<sub>n</sub> = 1.5 mm, i<sub>1</sub> = 2.52) + Stage 2 (23T/73T, m<sub>n</sub> = 2.0 mm, i<sub>2</sub> = 3.17), verified in KISSsoft (S<sub>F</sub> = 1.61–1.81, S<sub>H</sub> = 1.22–1.35) and ASME input-shaft fatigue (n = 2.81).</li>
+                <li><strong>Solver &amp; RAM Pragmatism:</strong> Solved full 360° frictional contact (μ = 0.05, Augmented Lagrange, Adjust-to-Touch) under <strong>85.5 N·m locked-rotor stall torque</strong> using 3.0 mm global / <strong>0.2 mm tooth-face sizing</strong> to resolve root fillets inside a 15 GB RAM limit.</li>
+                <li><strong>Result:</strong> Max torsional twist <strong>0.137 mm</strong>; root fillets meet FOS ≥ 1.5 target (isolated 869 MPa contact-edge node singularity flagged for edge-relief check, not bulk yielding).</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>MATLAB/Simulink Longitudinal Validation</h3>
+              <ul>
+                <li><strong>Multi-Ratio Trade Study:</strong> Benchmarked 6:1, 8:1, 10:1, and 12:1 ratios across hard-pack dry, loose dirt, and wet mud. Selected <strong>8.00:1</strong> as optimal traction/speed compromise.</li>
+                <li><strong>Traction-Limited Performance (300 kg laden, 7.12 kW peak):</strong> 0–30 km/h in <strong>2.50 s</strong>, top speed <strong>55.3 km/h</strong> (hard-pack) / <strong>49.7 km/h</strong> (wet mud), and <strong>42.9% traction-limited gradeability</strong> (vs. 75.2% ideal theoretical).</li>
+                <li><strong>Mechanical Fuse Insight:</strong> Tyre slip saturates at <strong>1,296 N</strong> on hard-pack before full stall torque transfers dynamically—protecting the gearbox and validating locked-rotor as a conservative upper bound.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: BRAKES & CFD -->
+        <div class="tab-panel" id="ebaja-cfd">
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Brake Rotor Structural &amp; Thermal Verification</h3>
+              <ul>
+                <li><strong>Emergency Stop Load Case:</strong> 300 kg laden vehicle from 60 km/h to rest in <strong>4.0 m</strong> (0.479 s, 41.67 kJ total KE, 40% rear bias → 2,083.3 N tangential force &amp; 127.61 N·m moment per rear rotor).</li>
+                <li><strong>Structural FEA:</strong> Peak von Mises stress <strong>382.92 MPa</strong> localized at ventilation cutouts; outer-rim deformation <strong>0.207 mm</strong>.</li>
+                <li><strong>Thermal Screening:</strong> Uniform heat flux <strong>0.69 W/mm²</strong> across both friction faces with forced-air convection (h ≈ 20 W/m²·K at 25 °C ambient; lumped single-stop rise ΔT = 53.7 °C → T<sub>max</sub> = 83.7 °C, well below DOT4 boiling limits).</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>Firewall Aerodynamics — ANSYS Fluent (k–ω SST)</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Metric (v<sub>∞</sub> = 20 m/s)</th><th>Original</th><th>Optimized</th><th>Delta</th></tr></thead>
+                  <tbody>
+                    <tr><td>Frontal Area (A<sub>f</sub>)</td><td>1.75 m²</td><td>1.63 m²</td><td class="status-pass">−6.9%</td></tr>
+                    <tr><td>Drag Coefficient (C<sub>d</sub>)</td><td>1.25</td><td>1.21</td><td class="status-pass">−3.2%</td></tr>
+                    <tr><td>Drag Force (F<sub>D</sub>)</td><td>536.56 N</td><td>483.09 N</td><td class="status-pass">−53.47 N (≈−10%)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout emerald">
+                <strong>Mesh &amp; Physics:</strong> 4.8 × 2.4 × 2.4 m enclosure, 2 mm firewall sizing, 5 boundary-layer inflation prisms (growth 1.2), steady double-precision pressure-based <em>k–ω</em> SST for separated bluff-body wake.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: RCA & SUSTAINABILITY -->
+        <div class="tab-panel" id="ebaja-rca">
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Six Post-Competition RCA Bottlenecks Eliminated</h3>
+              <ul>
+                <li><strong>Chain Master-Link Fracture:</strong> Ishikawa RCA traced failure to gearbox-mount deflection causing sprocket misalignment; fixed via topology-reinforced mounts + stall-rated chain + spring tensioner.</li>
+                <li><strong>Rear Ride-Height Sag:</strong> Reformulated hardpoints in Lotus Shark (MR 0.60 + Fox Float 3 EVOL R).</li>
+                <li><strong>Steering Effort &amp; Rack Bending:</strong> Tuned 10° KPI (37 mm scrub radius) + stiffened rack housing.</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>Sustainability &amp; Lifecycle Engineering (BAJA Event)</h3>
+              <ul>
+                <li><strong>Material Hotspots Audit:</strong> Quantified baseline cradle-to-gate vehicle footprint, targeting mass reduction (46 kg saved) and lower-impact LV copper harness routing.</li>
+                <li><strong>Reduce · Reuse · Recycle:</strong> Modular bolted mounts, reusable jigs/fixtures, FDM fit-check prototyping prior to CNC billet cutting, and UN SDG-aligned alloy selection.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- E-BAJA REAL GALLERY -->
+        <div class="gallery-section">
+          <div class="gallery-head">
+            <div class="gallery-title">📸 Real Visual Evidence Gallery (Click Any Figure to Zoom)</div>
+            <div class="gallery-filters" data-gallery-filter="ebaja">
+              <button class="g-filter active" data-cat="all">All (16)</button>
+              <button class="g-filter" data-cat="hw">Hardware &amp; Ergo (4)</button>
+              <button class="g-filter" data-cat="fail">Failures &amp; Testing (6)</button>
+              <button class="g-filter" data-cat="cae">Multiphysics CAE/CFD (6)</button>
+            </div>
+          </div>
+          <div class="gallery-grid" id="gallery-ebaja">
+            <div class="fig-card" data-cat="hw" data-lb-group="ebaja" data-src="assets/ebaja_e57_track.jpg" data-title="Team E BAJA BHAIS — E57 Electric ATV on Track" data-desc="Competition-ready electric all-terrain vehicle featuring Fox Float EVOL dampers, double-wishbone front suspension, and AISI 4130 tubular spaceframe.">
+              <div class="fig-img-wrap"><img src="assets/ebaja_e57_track.jpg" alt="E57 Track" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">E57 Buggy — Competition Track</div><div class="fig-cap-sub">Live dynamic event deployment</div></div>
+            </div>
+            <div class="fig-card" data-cat="hw" data-lb-group="ebaja" data-src="assets/ebaja_e56_paddock.jpg" data-title="Team E BAJA BHAIS — E56 Front Suspension &amp; Packaging" data-desc="Outboard unequal SLA double-wishbone geometry with Fox Float EVOL air shocks and integrated firewall/safety harness packaging.">
+              <div class="fig-img-wrap"><img src="assets/ebaja_e56_paddock.jpg" alt="E56 Paddock" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">E56 — SLA Suspension &amp; Cockpit</div><div class="fig-cap-sub">Paddock inspection &amp; packaging</div></div>
+            </div>
+            <div class="fig-card" data-cat="hw" data-lb-group="ebaja" data-src="assets/ebaja_e52_mud.jpg" data-title="E52 Post-Endurance Mud &amp; Durability Validation" data-desc="Real-world endurance abuse across mud, rock crawls, and steep inclines that informed the 2026→2027 Root Cause Analysis.">
+              <div class="fig-img-wrap"><img src="assets/ebaja_e52_mud.jpg" alt="E52 Mud" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">E52 — Post-Endurance Abuse</div><div class="fig-cap-sub">Mud &amp; off-road field validation</div></div>
+            </div>
+            <div class="fig-card" data-cat="hw" data-lb-group="ebaja" data-src="assets/ebaja_ergo_cad_pvc.jpg" data-title="Roll Cage Ergonomics — CATIA V5 Manikin, REBA &amp; 1:1 PVC Mockup" data-desc="95th-percentile male packaging, binocular vision cones, RULA=2 / REBA=3 postural audit, physical 1:1 PVC mockup, and SolidWorks spaceframe CAD.">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/ebaja_ergo_cad_pvc.jpg" alt="Ergonomics & PVC Mockup" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">CATIA Ergonomics &amp; 1:1 Mockup</div><div class="fig-cap-sub">RULA=2, REBA=3 &amp; SolidWorks CAD</div></div>
+            </div>
+
+            <div class="fig-card" data-cat="fail" data-lb-group="ebaja" data-src="assets/ebaja_rca_fishbone.jpg" data-title="Ishikawa (Fishbone) Root Cause Analysis — Chain Master-Link Failure" data-desc="6-category RCA pinpointing gearbox-mount deflection and sprocket misalignment under transient shock torque.">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/ebaja_rca_fishbone.jpg" alt="Ishikawa RCA" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Ishikawa RCA — Drivetrain Failure</div><div class="fig-cap-sub">Root cause: mount shift + misalignment</div></div>
+            </div>
+            <div class="fig-card" data-cat="fail" data-lb-group="ebaja" data-src="assets/ebaja_front_hub_fail.jpg" data-title="Pre-CNC Failure Caught: Front Hub Cornering (FOS 0.35)" data-desc="Al 6061-T6 front hub under 2,648 N lateral cornering load: 410.1 MPa at stud inner fillets (0.54 mm def.) — drove flange thickening and Al 7075-T6 upgrade.">
+              <div class="fig-img-wrap contain"><img src="assets/ebaja_front_hub_fail.jpg" alt="Front Hub Failure" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Front Hub Fail — Cornering (0.35)</div><div class="fig-cap-sub">410 MPa at stud fillets → redesign</div></div>
+            </div>
+            <div class="fig-card" data-cat="fail" data-lb-group="ebaja" data-src="assets/ebaja_rear_hub_fail.jpg" data-title="Pre-CNC Failure Caught: Rear Hub Spline Neck (FOS 0.56)" data-desc="Al 6061-T6 rear hub under 3,955 N lateral load: 259.3 MPa bending concentration at spline neck (passes 675 N·m launch torque at FOS 1.62).">
+              <div class="fig-img-wrap contain"><img src="assets/ebaja_rear_hub_fail.jpg" alt="Rear Hub Failure" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Rear Hub Fail — Spline Neck (0.56)</div><div class="fig-cap-sub">Bending weakness vs 1.62 torque FOS</div></div>
+            </div>
+            <div class="fig-card" data-cat="fail" data-lb-group="ebaja" data-src="assets/ebaja_front_upright_stress.jpg" data-title="Front Upright (Al 7075-T6) — Panic Braking FEA" data-desc="2,036 N remote caliper force gives 82.4 MPa peak stress at caliper ear fillet (FOS 6.10 main body / 1.76 local). Redesigned for 2-setup CNC DFMA.">
+              <div class="fig-img-wrap contain"><img src="assets/ebaja_front_upright_stress.jpg" alt="Front Upright Stress" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Front Upright — Hard Braking</div><div class="fig-cap-sub">Al 7075-T6 · 82.4 MPa · 2-setup CNC</div></div>
+            </div>
+            <div class="fig-card" data-cat="fail" data-lb-group="ebaja" data-src="assets/ebaja_tensile_curves.jpg" data-title="Experimental ASTM E8 Tensile Stress–Strain Curves" data-desc="UTM dog-bone coupon tests for AISI 4130, 20MnCr5, Al 7075-T6, and Al 6061-T6 used directly as FEA material inputs.">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/ebaja_tensile_curves.jpg" alt="ASTM E8 Tensile Curves" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">ASTM E8 Material Tensile Curves</div><div class="fig-cap-sub">4 alloys tested on PSG InduTech UTM</div></div>
+            </div>
+            <div class="fig-card" data-cat="fail" data-lb-group="ebaja" data-src="assets/ebaja_sn_fatigue.jpg" data-title="Experimental ASTM E466 S–N Fatigue Curves (R = −1)" data-desc="Constant-amplitude axial fatigue comparison justifying Al 7075-T6 over Al 6061-T6 for cyclic wheel-end hubs and uprights.">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/ebaja_sn_fatigue.jpg" alt="ASTM E466 S-N Fatigue" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">ASTM E466 S–N Fatigue Curves</div><div class="fig-cap-sub">Al 7075-T6 vs Al 6061-T6 endurance</div></div>
+            </div>
+
+            <div class="fig-card" data-cat="cae" data-lb-group="ebaja" data-src="assets/ebaja_cage_cae_cfd.jpg" data-title="Roll Cage Multi-Case FEA, Explicit Impact &amp; Firewall CFD" data-desc="ANSYS 1D beam deformations across impact/rollover cases, explicit impact-plate contour, and ANSYS Fluent firewall mesh &amp; velocity vectors.">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/ebaja_cage_cae_cfd.jpg" alt="Roll Cage CAE and CFD" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Roll Cage Crash FEA &amp; CFD</div><div class="fig-cap-sub">Multi-axial structural + Fluent wake</div></div>
+            </div>
+            <div class="fig-card" data-cat="cae" data-lb-group="ebaja" data-src="assets/ebaja_gearbox_fea.jpg" data-title="Full 360° Two-Stage Helical Gearbox Contact FEA (85.5 N·m Stall)" data-desc="Deformation (0.137 mm max), von Mises stress, and FOS distribution using 0.2 mm tooth-face mesh &amp; Augmented Lagrange frictional contact (μ = 0.05).">
+              <div class="fig-img-wrap contain"><img src="assets/ebaja_gearbox_fea.jpg" alt="Gearbox 360 FEA" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">360° Helical Gearbox Contact FEA</div><div class="fig-cap-sub">8:1 20MnCr5 · 0.137 mm twist</div></div>
+            </div>
+            <div class="fig-card" data-cat="cae" data-lb-group="ebaja" data-src="assets/ebaja_simulink_traction.jpg" data-title="MATLAB/Simulink Powertrain &amp; Traction-Limit Model (GR 8:1)" data-desc="Motor power/torque curves and wheel torque showing the 1,296 N hard-pack traction-limited slip 'mechanical fuse'.">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/ebaja_simulink_traction.jpg" alt="Simulink Traction Limit" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Simulink Motor &amp; Traction Fuse</div><div class="fig-cap-sub">7.12 kW peak · 1,296 N slip limit</div></div>
+            </div>
+            <div class="fig-card" data-cat="cae" data-lb-group="ebaja" data-src="assets/ebaja_lotus_shark.jpg" data-title="Lotus Shark Suspension Kinematic Synthesis" data-desc="Front SLA &amp; rear inverted H-arm models with camber, toe, caster, and KPI curves across −127 mm droop to +177.8 mm bump.">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/ebaja_lotus_shark.jpg" alt="Lotus Shark Kinematics" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Lotus Shark Kinematic Curves</div><div class="fig-cap-sub">Camber, toe, caster &amp; KPI sweep</div></div>
+            </div>
+            <div class="fig-card" data-cat="cae" data-lb-group="ebaja" data-src="assets/ebaja_brake_rotor_stress.jpg" data-title="Brake Rotor Structural FEA — 60 km/h to 0 in 4 m Stop" data-desc="Peak equivalent von Mises stress of 382.92 MPa at interior ventilation cutouts under 2,083.3 N tangential force &amp; 127.61 N·m torque.">
+              <div class="fig-img-wrap contain"><img src="assets/ebaja_brake_rotor_stress.jpg" alt="Brake Rotor Stress" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Brake Rotor FEA (382.9 MPa)</div><div class="fig-cap-sub">41.67 kJ stop · 0.207 mm def.</div></div>
+            </div>
+            <div class="fig-card" data-cat="cae" data-lb-group="ebaja" data-src="assets/ebaja_firewall_cfd.jpg" data-title="ANSYS Fluent Firewall Velocity Vectors (k–ω SST at 20 m/s)" data-desc="Top-member profiling cut frontal area 6.9%, Cd 3.2%, and aerodynamic drag by 53.47 N (~10%).">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/ebaja_firewall_cfd.jpg" alt="Firewall CFD" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Firewall CFD — −10% Drag</div><div class="fig-cap-sub">k–ω SST · −53.47 N at 20 m/s</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== PROJECT 02: EV BATTERY SHIELD ==================== -->
+      <article class="project-card" id="proj-shield" data-id="shield">
+        <div class="proj-head">
+          <div>
+            <div class="proj-num">
+              <span>Project 02 · Final-Year Capstone Research (19M720)</span>
+              <span class="pill emerald">Multi-Fidelity Crashworthiness</span>
+            </div>
+            <h2 class="proj-title">Multi-Material Sandwich Shield for EV Traction Battery Packs</h2>
+            <div class="proj-meta">Guided by Dr. Venkatesh R · PSG College of Technology · Phase 1 Numerical Benchmark (Phase 2 ASTM D7136 Drop-Weight Pending)</div>
+          </div>
+          <div class="proj-tools">
+            <span class="tool-chip">Abaqus/Explicit 2024</span>
+            <span class="tool-chip">Abaqus Python API</span>
+            <span class="tool-chip">SOLIDWORKS</span>
+            <span class="tool-chip">MATLAB (RK4 / Hashin)</span>
+            <span class="tool-chip">LHS Pareto</span>
+            <span class="tool-chip">Monte Carlo &amp; Sobol</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- INTERACTIVE STACK -->
+          <div class="panel">
+            <h3>Interactive 5-Layer Dual-Core Architecture <span class="pill cyan">13.09 kg/m² · Click Layers</span></h3>
+            <div class="stack-container" id="shield-stack">
+              <div class="stack-layer l-ppgf active" data-layer="0"><span>1. Strike Face — PP/GF Composite Skin</span><span class="mono">1.2 mm</span></div>
+              <div class="stack-layer l-dp980" data-layer="1"><span>2. Load Spreader — DP980 AHSS Plate</span><span class="mono">1.2 mm</span></div>
+              <div class="stack-layer l-hc" data-layer="2"><span>3. Core 1 — Al 6061-T6 Hex Honeycomb</span><span class="mono">7.6 mm</span></div>
+              <div class="stack-layer l-mpp" data-layer="3"><span>4. Core 2 — Microcellular PP (MPP) Foam</span><span class="mono">3.4 mm</span></div>
+              <div class="stack-layer l-ppgf" data-layer="4"><span>5. Back Skin — PP/GF Sealing Face</span><span class="mono">0.6 mm</span></div>
+              <div class="stack-layer l-air" data-layer="5"><span>Critical Clearance — Underbody Air Gap</span><span class="mono">13.0 mm</span></div>
+              <div class="stack-layer l-cells" data-layer="6"><span>Protected Asset — Li-ion Pouch Cells</span><span class="mono">&lt;16% Strain Limit</span></div>
+            </div>
+            <div class="callout cyan" id="shield-layer-detail">
+              <strong>PP/GF Strike Face (1.2 mm, ρ = 1.30 g/cm³):</strong> Corrosion- and abrasion-proof outer barrier bonded via 0.20 mm hot-melt polyolefin film (180–220 °C). Checked in Analysis A via 2D Hashin failure criteria and modeled with ductile damage + element deletion in Abaqus/Explicit.
+            </div>
+          </div>
+
+          <!-- CHARTS -->
+          <div class="panel">
+            <h3>Model Reconciliation &amp; 10,000-Shot Sensitivity
+              <div style="display:flex;gap:6px;">
+                <button class="g-filter active" id="btn-sh-rec">Reconciliation (100 J)</button>
+                <button class="g-filter" id="btn-sh-sobol">Sobol Sensitivity (400 J)</button>
+              </div>
+            </h3>
+            <div class="chart-box"><canvas id="chart-shield"></canvas></div>
+            <div class="callout amber" id="shield-chart-note">
+              <strong>Why Explicit FEA Governs:</strong> Reduced-order screening (Analysis B) predicted the steel-free 3-layer stack would safely arrest at 8.5 mm. Scripted <strong>Abaqus/Explicit (Analysis C)</strong> exposed local core tearing and non-arrest (<strong>29.5 mm travel, 46 J residual KE</strong>), superseding Analysis B and proving DP980 is essential.
+            </div>
+          </div>
+        </div>
+
+        <div class="callout emerald" style="margin-top:14px;">
+          <strong>Scope Honesty &amp; Phase 2 Gates:</strong> 5-layer hybrid selection (13.09 kg/m², <strong>33.3% lighter</strong> than 2.5 mm DP980, CFE ≈ 42%, lowest 31 J rebound) is explicitly marked <em>provisional</em>. Phase 2 extends Abaqus/Explicit to 200–400 J with back-face intrusion output and executes ASTM D7136-adapted drop-weight testing (15 kg, 25 mm striker justified by 2 m drop-tower limit) at Agromet Lab, Coimbatore.
+        </div>
+
+        <!-- SHIELD REAL GALLERY -->
+        <div class="gallery-section">
+          <div class="gallery-head">
+            <div class="gallery-title">📸 SolidWorks CAD, Abaqus/Explicit 2024 &amp; Optimization Figures (8)</div>
+          </div>
+          <div class="gallery-grid">
+            <div class="fig-card" data-lb-group="shield" data-src="assets/shield_5layer_cad.jpg" data-title="SolidWorks CAD — 5-Layer Dual-Core Hybrid Shield (14.8 mm Built)" data-desc="Exploded assembly: 1.2 mm PP/GF + 1.2 mm DP980 + 7.6 mm Al 6061 honeycomb + 3.4 mm MPP foam + 0.6 mm PP/GF bonded with 4×0.20 mm polyolefin films (13.09 kg/m²).">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/shield_5layer_cad.jpg" alt="5-Layer Shield CAD" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">5-Layer Hybrid — SolidWorks CAD</div><div class="fig-cap-sub">Dual-core Al-HC + MPP foam stack</div></div>
+            </div>
+            <div class="fig-card" data-lb-group="shield" data-src="assets/shield_3layer_cad.jpg" data-title="SolidWorks CAD — 3-Layer Baseline Sandwich (No Steel)" data-desc="PP/GF skins with explicit hexagonal Al 6061-T6 honeycomb core; lightest stack but failed to arrest the 100 J impactor in Abaqus/Explicit.">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/shield_3layer_cad.jpg" alt="3-Layer Shield CAD" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">3-Layer Baseline — SolidWorks CAD</div><div class="fig-cap-sub">Explicit hexagonal cell wall model</div></div>
+            </div>
+            <div class="fig-card" data-lb-group="shield" data-src="assets/shield_abaqus_1layer.jpg" data-title="Abaqus/Explicit 100 J — 1-Layer DP980 Benchmark (1.5 mm)" data-desc="Peak von Mises 1,060 MPa, broad membrane dishing (12.81 mm travel, 22–23 kN peak force, leaving only 0.2 mm margin to the 13 mm air gap).">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/shield_abaqus_1layer.jpg" alt="Abaqus 1-Layer DP980" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Abaqus 100 J — 1-Layer DP980</div><div class="fig-cap-sub">1,060 MPa · 12.8 mm travel · 22 kN</div></div>
+            </div>
+            <div class="fig-card" data-lb-group="shield" data-src="assets/shield_abaqus_3layer_fail.jpg" data-title="Abaqus/Explicit 100 J — 3-Layer Sandwich Penetration Failure" data-desc="Fails to arrest the 15 kg impactor within 10 ms (29.5 mm travel, 3.8 kN peak force, 46 J residual KE) — directly superseding reduced-order screening.">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/shield_abaqus_3layer_fail.jpg" alt="Abaqus 3-Layer Fail" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Abaqus 100 J — 3-Layer Non-Arrest</div><div class="fig-cap-sub">29.5 mm travel → steel layer vital</div></div>
+            </div>
+            <div class="fig-card" data-lb-group="shield" data-src="assets/shield_abaqus_4layer.jpg" data-title="Abaqus/Explicit 100 J — 4-Layer Hybrid (Arrested at 12.3 mm)" data-desc="DP980 layer carries 1,141 MPa peak stress, lowering peak force to ~20 kN and raising crush force efficiency to 41% vs 35% for monolithic steel.">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/shield_abaqus_4layer.jpg" alt="Abaqus 4-Layer Hybrid" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Abaqus 100 J — 4-Layer Hybrid</div><div class="fig-cap-sub">1,141 MPa · 12.3 mm · CFE 41%</div></div>
+            </div>
+            <div class="fig-card" data-lb-group="shield" data-src="assets/shield_abaqus_5layer_energy.jpg" data-title="Abaqus/Explicit 100 J — 5-Layer Whole-Model Energy Balance" data-desc="Closed energy balance (ALLKE + ALLIE ≈ 97 J) with 52–53 J plastic dissipation and lowest rebound KE (31 J vs 36–38 J for other arrested stacks).">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/shield_abaqus_5layer_energy.jpg" alt="5-Layer Energy Balance" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">5-Layer Abaqus Energy Balance</div><div class="fig-cap-sub">52.5 J plastic · lowest 31 J rebound</div></div>
+            </div>
+            <div class="fig-card" data-lb-group="shield" data-src="assets/shield_pareto_400j.jpg" data-title="1,500-Layup LHS Surrogate Design Space &amp; 3D Pareto Front (400 J)" data-desc="Screening trade-off between areal density, peak crush force, and SEA showing the 5-layer hybrid at the Pareto knee (≤12.5 mm feasibility constraint).">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/shield_pareto_400j.jpg" alt="Pareto Front 400J" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">1,500-Layup 3D Pareto Front</div><div class="fig-cap-sub">Screening knee point at 400 J</div></div>
+            </div>
+            <div class="fig-card" data-lb-group="shield" data-src="assets/shield_montecarlo_400j.jpg" data-title="10,000-Shot Monte Carlo Reliability &amp; Sobol Variance Sensitivity" data-desc="Gaussian 5–6% manufacturing/energy uncertainty predicts 99.66% survival (screening) and isolates DP980 thickness (35.8%) as top tolerance driver.">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/shield_montecarlo_400j.jpg" alt="Monte Carlo Sobol" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Monte Carlo &amp; Sobol Sensitivity</div><div class="fig-cap-sub">DP980 thickness drives 35.8% variance</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== PROJECT 03: IIT MADRAS DMA ==================== -->
+      <article class="project-card" id="proj-iitm" data-id="iitm">
+        <div class="proj-head">
+          <div>
+            <div class="proj-num">
+              <span>Project 03 · Summer Research Internship</span>
+              <span class="pill violet">IIT Madras · Time-Dependent Materials Lab</span>
+            </div>
+            <h2 class="proj-title">Viscoelastic Characterization of Elastomers via Dynamic Mechanical Analysis (DMA)</h2>
+            <div class="proj-meta">Guided by Dr. Parag Ravindran (Machine Design Section, IIT Madras) · June–July 2025 · NETZSCH DMA 242 E Artemis</div>
+          </div>
+          <div class="proj-tools">
+            <span class="tool-chip">NETZSCH DMA 242 E</span>
+            <span class="tool-chip">Proteus Thermal</span>
+            <span class="tool-chip">MATLAB Curve Fitting</span>
+            <span class="tool-chip">Prony Series / GMM</span>
+            <span class="tool-chip">TTSP Master Curves</span>
+            <span class="tool-chip">ASTM D4065</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Interactive DMA Regime Explorer
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button class="g-filter active" data-dma="freq">Frequency (TTSP)</button>
+                <button class="g-filter" data-dma="thick">Thickness Confinement</button>
+                <button class="g-filter" data-dma="sic">50 °C Multi-Step SIC</button>
+              </div>
+            </h3>
+            <div class="chart-box"><canvas id="chart-iitm"></canvas></div>
+            <div class="callout cyan" id="iitm-chart-note">
+              <strong>Frequency Sweep &amp; TTSP (0.1–100 Hz, 0.1% LVR strain):</strong> Storage modulus E′ climbs from 2.15 → 2.42 MPa (restricted chain relaxation at high rate), while rising temperature (30 °C → 50 °C) softens E′ by ~10% and shifts damping right—validating Time–Temperature Superposition.
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Three Non-Obvious Physical Findings for FEA Constitutive Modeling</h3>
+            <ul>
+              <li><strong>Payne Effect Beats Classical Rubber Theory:</strong> Amplitude sweeps revealed a 15–20% stiffness drop (ΔE′ = 0.40–0.50 MPa) and a sharp loss-modulus peak at 20–40% strain. Crucially, the filled rubber softened from 30 °C → 50 °C—proving <strong>thermal weakening of the van der Waals filler network dominates over entropic polymer-matrix stiffening</strong>.</li>
+              <li><strong>Thin-Film Confinement Breaks Bulk Prony Models:</strong> Stress relaxation across 1000 µm, 283 µm, and 40 µm samples showed bulk Prony fits succeed at 1000 µm (~8% relaxation) but fail at 40 µm (~50% fast relaxation, 0.07× relative modulus) where free-surface chain mobility dominates.</li>
+              <li><strong>Irreversible Strain-Induced Crystallization (SIC) at 50 °C:</strong> Multi-step loading near T<sub>g</sub> caused anomalous stress <em>growth</em> at constant strain (16 → 33 kPa in Segment 2) and permanent ~40% stiffening (0.91 → 1.27 MPa), flagging temperature-history hazards in design.</li>
+            </ul>
+            <div class="callout amber">
+              <strong>Scientific Rigor:</strong> Explicitly rejected an initial flat-line Prony fit, documented ±4–5% clamping-offset repeatability between Run 1 and Run 2, and mapped the elastomer (E′ ≈ 2–3 MPa, tan δ ≈ 0.03–0.09) to seals, gaskets, and low-frequency vibration isolation.
+            </div>
+          </div>
+        </div>
+
+        <!-- IITM REAL GALLERY -->
+        <div class="gallery-section">
+          <div class="gallery-head">
+            <div class="gallery-title">📸 Experimental NETZSCH DMA &amp; MATLAB Plots (5 Curated Figures)</div>
+          </div>
+          <div class="gallery-grid">
+            <div class="fig-card" data-lb-group="iitm" data-src="assets/iitm_freq_master_curve.jpg" data-title="DMA Frequency Sweep Master Curves (0.1–100 Hz)" data-desc="Averaged storage modulus E', damping factor tan δ, and loss modulus E'' showing stiffening with frequency and onset of glass-transition relaxation above 100 Hz.">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/iitm_freq_master_curve.jpg" alt="DMA Master Curve" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Frequency Sweep Master Curves</div><div class="fig-cap-sub">E′, tan δ &amp; E″ (0.1–100 Hz)</div></div>
+            </div>
+            <div class="fig-card" data-lb-group="iitm" data-src="assets/iitm_repeatability.jpg" data-title="Experimental Repeatability Audit — Run 1 vs Run 2 (29 °C)" data-desc="Excellent agreement in E'' and tan δ across trials with a documented 7–9% clamping/dimension offset in absolute E' (±4–5% modeling uncertainty).">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/iitm_repeatability.jpg" alt="DMA Repeatability" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Repeatability Audit (Run 1 vs 2)</div><div class="fig-cap-sub">Quantified ±4–5% clamping uncertainty</div></div>
+            </div>
+            <div class="fig-card" data-lb-group="iitm" data-src="assets/iitm_payne_peak.jpg" data-title="Amplitude Sweep — Payne Effect &amp; Energy Dissipation Peak (50 °C)" data-desc="Classic sigmoidal E' drop (15–20% strain softening) paired with a distinct Payne peak in E'' and tan δ at 20–40% strain during filler-network breakdown.">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/iitm_payne_peak.jpg" alt="Payne Effect Peak" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Amplitude Sweep — Payne Peak</div><div class="fig-cap-sub">Filler breakdown &amp; damping peak</div></div>
+            </div>
+            <div class="fig-card" data-lb-group="iitm" data-src="assets/iitm_stress_relax_thickness.jpg" data-title="Thickness-Dependent Stress Relaxation vs Prony Series Fit (30 °C)" data-desc="Bulk (1000 µm) and transitional (283 µm) samples fit Prony well; thin film (40 µm) drops 50% rapidly due to confinement effects, breaking bulk assumptions.">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/iitm_stress_relax_thickness.jpg" alt="Thickness Relaxation" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Confinement Effect (1000→40 µm)</div><div class="fig-cap-sub">Bulk Prony model breaks at 40 µm</div></div>
+            </div>
+            <div class="fig-card" data-lb-group="iitm" data-src="assets/iitm_sic_50c.jpg" data-title="Multi-Step Stress Relaxation at 50 °C — Strain-Induced Crystallization" data-desc="Anomalous stress rise at constant strain in Segment 2 followed by ~40% irreversible modulus increase (0.91 → 1.27 MPa) near Tg.">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/iitm_sic_50c.jpg" alt="50C Strain Induced Crystallization" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">50 °C Strain-Induced Crystallization</div><div class="fig-cap-sub">+40% irreversible stiffening near T<sub>g</sub></div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== PROJECT 04: ZF WIND POWER ==================== -->
+      <article class="project-card" id="proj-zf" data-id="zf">
+        <div class="proj-head">
+          <div>
+            <div class="proj-num">
+              <span>Project 04 · Industrial Automation Internship</span>
+              <span class="pill amber">ZF Wind Power Coimbatore Pvt Ltd</span>
+            </div>
+            <h2 class="proj-title">Robotic Automation of Wind Turbine Gearbox Painting Process</h2>
+            <div class="proj-meta">Mentor: Ganesan M N, Head of Operations (ATP) · May–June 2025 · Shop-Floor RCA → Dual-Robot Cell Architecture</div>
+          </div>
+          <div class="proj-tools">
+            <span class="tool-chip">KUKA.Sim</span>
+            <span class="tool-chip">KUKA KR 120 R-3900 2K</span>
+            <span class="tool-chip">LUCAS Linear Rails</span>
+            <span class="tool-chip">Siemens SIMATIC S7-1500</span>
+            <span class="tool-chip">Cognex 3D Vision</span>
+            <span class="tool-chip">SAMES Kremlin P3000</span>
+            <span class="tool-chip">SOLIDWORKS</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- INTERACTIVE SVG CELL -->
+          <div class="panel">
+            <h3>Interactive Dual-Robot Cell Architecture <span class="pill amber">Click Any Subsystem</span></h3>
+            <div class="svg-box">
+              <svg viewBox="0 0 640 315" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+                  </marker>
+                </defs>
+                <!-- Connections -->
+                <line x1="115" y1="158" x2="170" y2="158" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)" />
+                <path d="M 275 135 L 305 135 L 305 62 L 330 62" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)" />
+                <path d="M 275 182 L 305 182 L 305 255 L 330 255" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)" />
+                <line x1="275" y1="158" x2="328" y2="158" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr)" />
+                <line x1="505" y1="62" x2="532" y2="62" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+                <line x1="505" y1="255" x2="532" y2="255" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)" />
+
+                <!-- HMI -->
+                <g class="zf-node" data-zf="hmi">
+                  <rect x="14" y="118" width="100" height="80" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8" />
+                  <text x="64" y="150" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">HMI Panel</text>
+                  <text x="64" y="168" text-anchor="middle" fill="#94a3b8" font-size="9.5">Operator UI &amp;</text>
+                  <text x="64" y="181" text-anchor="middle" fill="#94a3b8" font-size="9.5">Fault Alerts</text>
+                </g>
+
+                <!-- PLC -->
+                <g class="zf-node" data-zf="plc">
+                  <rect x="172" y="110" width="103" height="96" rx="10" fill="#0f2942" stroke="#38bdf8" stroke-width="2.2" />
+                  <text x="223" y="142" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="800">SIEMENS</text>
+                  <text x="223" y="159" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">SIMATIC S7-1500</text>
+                  <text x="223" y="176" text-anchor="middle" fill="#94a3b8" font-size="9.5">Cell Master PLC</text>
+                  <text x="223" y="191" text-anchor="middle" fill="#10b981" font-size="9">Safety Interlocks</text>
+                </g>
+
+                <!-- Right Robot -->
+                <g class="zf-node" data-zf="robot">
+                  <rect x="332" y="20" width="172" height="84" rx="10" fill="#2b1e10" stroke="#f59e0b" stroke-width="2" />
+                  <text x="418" y="45" text-anchor="middle" fill="#f59e0b" font-size="10.5" font-weight="800">RIGHT SIDE CELL</text>
+                  <text x="418" y="64" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">KUKA KR 120 R-3900 2K</text>
+                  <text x="418" y="81" text-anchor="middle" fill="#cbd5e1" font-size="9.5">+ LUCAS 7th-Axis Linear Rail</text>
+                </g>
+
+                <!-- Gearbox + Cognex -->
+                <g class="zf-node" data-zf="vision">
+                  <rect x="332" y="120" width="172" height="76" rx="10" fill="#0d2820" stroke="#10b981" stroke-width="2" />
+                  <text x="418" y="146" text-anchor="middle" fill="#10b981" font-size="10.5" font-weight="800">COGNEX 3D VISION</text>
+                  <text x="418" y="164" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Wind Turbine Gearbox</text>
+                  <text x="418" y="180" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Pose &amp; Orientation + Booth Sensors</text>
+                </g>
+
+                <!-- Left Robot -->
+                <g class="zf-node" data-zf="robot">
+                  <rect x="332" y="213" width="172" height="84" rx="10" fill="#2b1e10" stroke="#f59e0b" stroke-width="2" />
+                  <text x="418" y="238" text-anchor="middle" fill="#f59e0b" font-size="10.5" font-weight="800">LEFT SIDE CELL</text>
+                  <text x="418" y="257" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">KUKA KR 120 R-3900 2K</text>
+                  <text x="418" y="274" text-anchor="middle" fill="#cbd5e1" font-size="9.5">+ LUCAS 7th-Axis Linear Rail</text>
+                </g>
+
+                <!-- Paint Pumps -->
+                <g class="zf-node" data-zf="paint">
+                  <rect x="534" y="24" width="94" height="76" rx="9" fill="#1e1b3a" stroke="#a78bfa" stroke-width="1.8" />
+                  <text x="581" y="52" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="800">SAMES P3000</text>
+                  <text x="581" y="69" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="600">Kremlin Pump</text>
+                  <text x="581" y="84" text-anchor="middle" fill="#94a3b8" font-size="9">Right Metering</text>
+                </g>
+                <g class="zf-node" data-zf="paint">
+                  <rect x="534" y="217" width="94" height="76" rx="9" fill="#1e1b3a" stroke="#a78bfa" stroke-width="1.8" />
+                  <text x="581" y="245" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="800">SAMES P3000</text>
+                  <text x="581" y="262" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="600">Kremlin Pump</text>
+                  <text x="581" y="277" text-anchor="middle" fill="#94a3b8" font-size="9">Left Metering</text>
+                </g>
+              </svg>
+            </div>
+            <div class="callout amber" id="zf-node-detail">
+              <strong>Siemens SIMATIC S7-1500 PLC (Click any block above):</strong> Central deterministic supervisor orchestrating booth HSE/ventilation interlocks, Cognex 3D pose confirmation, synchronized left/right KUKA.Sim trajectories, and SAMES Kremlin paint dosing.
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Shop-Floor 4M RCA &amp; Interlocked State Machine</h3>
+            <ul>
+              <li><strong>Three Core Pain Points:</strong> Worker VOC/fume exposure (HSE), high manual cycle times &amp; skilled-painter bottlenecks, and coating defects (sagging, overspray, uneven film thickness).</li>
+              <li><strong>Cleaned 4M Ishikawa Findings:</strong>
+                <em>Method</em> (standoff distance, overlap, gun angle, shaping air, flowrate) ·
+                <em>Personnel</em> (hand stability, fatigue, speed variation) ·
+                <em>Environment</em> (humidity, lint, dirt, ventilation) ·
+                <em>Paint</em> (type, viscosity control).
+              </li>
+              <li><strong>Gated Process Sequence:</strong> Init PLC/HMI → Booth Safety &amp; Environment Check → Cognex 3D Gearbox Pose Check → KUKA.Sim Path Ready → Synchronized Dual-Side Painting → Auto-Home (any <code>NO</code> branch halts and alerts HMI).</li>
+            </ul>
+            <div class="callout cyan">
+              <strong>Next Engineering Gate (VOC / ATEX Safety):</strong> This 1-month study validated full 3,900 mm + linear-rail reach coverage around the large gearbox in KUKA.Sim; physical booth deployment requires specifying ATEX / Ex-rated hollow-wrist paint variants or purged enclosures.
+            </div>
+          </div>
+        </div>
+
+        <!-- ZF REAL GALLERY -->
+        <div class="gallery-section">
+          <div class="gallery-head">
+            <div class="gallery-title">📸 KUKA.Sim Cell Simulation &amp; SolidWorks Gearbox Fixture CAD (2)</div>
+          </div>
+          <div class="gallery-grid cols-2">
+            <div class="fig-card" data-lb-group="zf" data-src="assets/zf_kukasim_dual_robot.jpg" data-title="KUKA.Sim — Dual KUKA KR 120 R-3900 2K on LUCAS Linear Rails" data-desc="Full reach-envelope and collision-free path validation covering both sides of the wind-turbine gearbox housing simultaneously.">
+              <div class="fig-img-wrap tall contain" style="background:#292864;"><img src="assets/zf_kukasim_dual_robot.jpg" alt="KUKA.Sim Dual Robot Cell" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">KUKA.Sim — Synchronized Dual-Robot Painting Cell</div><div class="fig-cap-sub">2× KR 120 R-3900 2K + LUCAS 7th-axis linear rails</div></div>
+            </div>
+            <div class="fig-card" data-lb-group="zf" data-src="assets/zf_gearbox_stand_cad.jpg" data-title="SolidWorks CAD — Wind Turbine Gearbox Housing &amp; Paint Stand" data-desc="3D CAD geometry of the multi-stage wind turbine gearbox housing and heavy-duty cradle fixture imported into KUKA.Sim for spray-path programming.">
+              <div class="fig-img-wrap tall light-bg contain"><img src="assets/zf_gearbox_stand_cad.jpg" alt="Gearbox Stand CAD" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">SolidWorks CAD — Gearbox &amp; Cradle Fixture</div><div class="fig-cap-sub">Imported into KUKA.Sim for reach &amp; spray standoff</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== PROJECT 05: ASSEMBLYGUARD ==================== -->
+      <article class="project-card" id="proj-ag" data-id="ag">
+        <div class="proj-head">
+          <div>
+            <div class="proj-num">
+              <span>Project 05 · Industry 4.0 Edge AI &amp; ICIDTSM 2026 (IIT Madras)</span>
+              <span class="pill emerald">Standalone ₹17,300 Edge Unit</span>
+            </div>
+            <h2 class="proj-title">AssemblyGuard — Real-Time Bolt Assembly Anomaly Detection on Jetson Nano</h2>
+            <div class="proj-meta">Guided by Dr. Ganesh Kumar N &amp; Dr. Suriya S · Innovation Practices Lab (19M612) · Headless Production Pipeline</div>
+          </div>
+          <div class="proj-tools">
+            <span class="tool-chip">YOLOv8 → ONNX Runtime</span>
+            <span class="tool-chip">NVIDIA Jetson Nano</span>
+            <span class="tool-chip">OpenCV / Python</span>
+            <span class="tool-chip">Temporal Debouncing</span>
+            <span class="tool-chip">AWS EC2 Node.js</span>
+            <span class="tool-chip">Telegram Bot API</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- LIVE TEMPORAL SMOOTHING SIMULATOR -->
+          <div class="panel">
+            <h3>Live 15-Frame Temporal Smoothing &amp; Debounce Simulator <span class="pill emerald" id="sim-badge">STATUS: OK (6/6)</span></h3>
+            <p style="margin-bottom:8px;">Click to inject a metallic glare flicker vs. a real missing fastener and watch the <code>deque(maxlen=15)</code> statistical mode + 15-frame confirmation streak prevent false alarms:</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+              <button class="btn" id="sim-ok">✓ Normal (6/6)</button>
+              <button class="btn" id="sim-glare">⚡ Inject 3-Frame Glare Flicker</button>
+              <button class="btn" id="sim-miss">⚠ Simulate Real Missing Bolt (5/6)</button>
+              <button class="btn" id="sim-reset">↺ Reset</button>
+            </div>
+            <div class="sim-strip" id="sim-strip"></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);flex-wrap:wrap;gap:8px;">
+              <span>Smoothed Mode: <strong class="mono" id="sim-mode" style="color:var(--text-bright)">6</strong> / 6</span>
+              <span>Anomaly Streak: <strong class="mono" id="sim-streak" style="color:var(--text-bright)">0 / 15</strong> frames</span>
+              <span>Alerts Fired: <strong class="mono" id="sim-alerts" style="color:var(--emerald)">0</strong></span>
+            </div>
+            <div class="terminal" id="sim-log" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="panel">
+            <h3>Hardware Architecture, Bench Truth &amp; Remote Ops</h3>
+            <ul>
+              <li><strong>Edge Pipeline (₹17,300 BOM):</strong> 720p USB webcam → letterbox 640×640 CHW preprocessing → <strong>YOLOv8 exported to ONNX Runtime</strong> on NVIDIA Jetson Nano → NMS (IoU 0.40, conf 0.35) → 15-frame mode filter → 15-frame streak confirmation.</li>
+              <li><strong>Non-Blocking Async Ops:</strong> Background daemon threads POST base64 JPEG snapshots to <code>/api/anomaly</code> (AWS EC2 Node.js dashboard), emit <code>/api/heartbeat</code> every 5 s, and send annotated Telegram alerts without stalling inference.</li>
+              <li><strong>Honest Real-Time Bench Results (20 Trials):</strong> Achieved <strong>14/20 exact bolt counts</strong> across 0–6 bolt states with <strong>zero false alarms</strong>; 6/20 trials were off-by-1 due to overhead metallic glare and partial occlusion (motivating ring-light diffusion &amp; dataset augmentation in Phase 2).</li>
+              <li><strong>Remote Headless Commands:</strong> <code>/status</code>, <code>/snap</code>, <code>/pause</code>, <code>/resume</code>, <code>/logs</code>, <code>/clear</code>, <code>/stop</code> (credentials scrubbed into environment variables).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ASSEMBLYGUARD REAL GALLERY -->
+        <div class="gallery-section">
+          <div class="gallery-head">
+            <div class="gallery-title">📸 Real Hardware Setup, Cloud Dashboard &amp; Live Validation Captures (6)</div>
+          </div>
+          <div class="gallery-grid">
+            <div class="fig-card" data-lb-group="ag" data-src="assets/ag_lab_setup.jpg" data-title="Complete Experimental Setup — Jetson Nano, USB Camera &amp; 6-Bolt Frame" data-desc="Physical bench deployment linking the top-down USB webcam, standalone NVIDIA Jetson Nano edge unit, 6-bolt assembly fixture, and live monitoring workstation.">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/ag_lab_setup.jpg" alt="AssemblyGuard Lab Setup" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Physical Lab Rig — Jetson Nano</div><div class="fig-cap-sub">End-to-end camera → edge → monitor</div></div>
+            </div>
+            <div class="fig-card" data-lb-group="ag" data-src="assets/ag_web_dashboard.jpg" data-title="AssemblyGuard Cloud Web Dashboard (AWS EC2 Node.js)" data-desc="Centralized dark-mode supervision console displaying live station heartbeats, hourly/7-day anomaly histograms, and event traceability logs (171 logged events).">
+              <div class="fig-img-wrap contain"><img src="assets/ag_web_dashboard.jpg" alt="AssemblyGuard Web Dashboard" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">AssemblyGuard Web Dashboard</div><div class="fig-cap-sub">Live metrics, trends &amp; station logs</div></div>
+            </div>
+            <div class="fig-card" data-lb-group="ag" data-src="assets/ag_live_splitscreen.jpg" data-title="Live Dual-Channel Alert Verification — Web Dashboard + Telegram Bot" data-desc="Simultaneous anomaly logging on the web dashboard (left) and instant annotated snapshot delivery to the quality engineer's Telegram chat (right).">
+              <div class="fig-img-wrap"><img src="assets/ag_live_splitscreen.jpg" alt="Live Split Screen Alert" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Live Dual-Channel Monitoring</div><div class="fig-cap-sub">Web dashboard + Telegram sync</div></div>
+            </div>
+            <div class="fig-card" data-lb-group="ag" data-src="assets/ag_test_missing1.jpg" data-title="Live Test Detection — Missing Bolt Anomaly Highlighted" data-desc="Real-time ONNX Runtime bounding-box inference on the 6-bolt frame fixture verifying missing fasteners under workshop lighting.">
+              <div class="fig-img-wrap"><img src="assets/ag_test_missing1.jpg" alt="Missing Bolt Detection" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Live Detection — Missing Bolt</div><div class="fig-cap-sub">Bounding-box verification on frame</div></div>
+            </div>
+            <div class="fig-card" data-lb-group="ag" data-src="assets/ag_telegram_alert.jpg" data-title="Instant Mobile Telegram Anomaly Alert with Annotated Snapshot" data-desc="Push alert delivered asynchronously via Telegram Bot API showing station ID, missing bolt count, timestamp, and annotated JPEG snapshot.">
+              <div class="fig-img-wrap contain"><img src="assets/ag_telegram_alert.jpg" alt="Telegram Alert" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">Mobile Telegram Push Alert</div><div class="fig-cap-sub">Station ID + annotated snapshot</div></div>
+            </div>
+            <div class="fig-card" data-lb-group="ag" data-src="assets/ag_yolo_training_curves.jpg" data-title="YOLOv8 Training &amp; Validation Convergence Over 150 Epochs" data-desc="Smooth box, classification, and DFL loss convergence reaching 99.0% precision, 99.5% recall, and 99.3% mAP@0.5 on the refined custom bolt dataset.">
+              <div class="fig-img-wrap light-bg contain"><img src="assets/ag_yolo_training_curves.jpg" alt="YOLOv8 Training Curves" loading="lazy" /><span class="fig-zoom-badge">Zoom ⤢</span></div>
+              <div class="fig-cap"><div class="fig-cap-title">YOLOv8 150-Epoch Convergence</div><div class="fig-cap-sub">Loss decay, precision, recall &amp; mAP</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- STANDARDS & SKILLS MATRIX -->
+    <section class="project-card" id="standards" style="margin-top:28px;">
+      <div class="proj-head" style="margin-bottom:14px;">
+        <div>
+          <div class="proj-num">Engineering Rigor &amp; Verification Standards</div>
+          <h2 class="proj-title">Standards, Software Stack &amp; Credentials</h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="panel">
+          <h3>Testing &amp; Design Standards</h3>
+          <ul>
+            <li><strong>ASTM E8 / E8M:</strong> Metallic tensile coupon testing (4 alloys)</li>
+            <li><strong>ASTM E466:</strong> Constant-amplitude axial S–N fatigue (R = −1)</li>
+            <li><strong>ASTM D4065:</strong> Dual-cantilever DMA viscoelastic characterization</li>
+            <li><strong>ASTM D7136:</strong> Adapted drop-weight impact methodology</li>
+            <li><strong>ISO 6336 &amp; ISO 898-1:</strong> Helical gear capacity &amp; Class 10.9 fastener preload</li>
+            <li><strong>AIAG DFMEA / PFMEA / DVP&amp;R:</strong> Risk reduction &amp; validation gates</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>CAD · CAE · Multibody &amp; CFD</h3>
+          <ul>
+            <li><strong>CAD / Ergonomics:</strong> SOLIDWORKS, CATIA V5 (Human Builder), 3DEXPERIENCE</li>
+            <li><strong>Structural &amp; Explicit FEA:</strong> ANSYS Mechanical, Abaqus/Explicit 2024 (Python scripting)</li>
+            <li><strong>CFD &amp; Thermal:</strong> ANSYS Fluent (k–ω SST), OpenFOAM (FOSSEE IIT Bombay)</li>
+            <li><strong>Drivetrain &amp; Vehicle Dynamics:</strong> KISSsoft, Adams, Lotus Shark, MATLAB/Simulink</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Robotics, Edge AI &amp; Recognition</h3>
+          <ul>
+            <li><strong>Industrial Automation:</strong> KUKA.Sim, FANUC Robotics CoE (PSG Tech), Siemens S7-1500 architecture</li>
+            <li><strong>Edge AI &amp; Code:</strong> Python, ONNX Runtime, OpenCV, YOLOv8, Jetson Nano, MATLAB</li>
+            <li><strong>Conferences &amp; Programs:</strong> ICIDTSM 2026 Presenter (IIT Madras), AAKRUTI 2025 Team Lead (Dassault Systèmes), Hexagon User Conference 2025 Delegate, McKinsey Forward</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>Ramkumar Kanthasamy</strong> · B.E. Mechanical Engineering (Sandwich), PSG College of Technology, Coimbatore</div>
+      <div class="mono" style="font-size:11.5px;">All 39 embedded visuals extracted directly from verified reports &amp; competition hardware</div>
+    </footer>
+  </main>
+
+  <!-- FULL-SCREEN LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-dialog">
+      <div class="lb-topbar">
+        <span class="lb-counter mono" id="lb-counter">1 / 1</span>
+        <button class="btn" id="lb-close" style="background:#1e293b;color:#fff;border-color:rgba(255,255,255,0.2);">✕ Close (Esc)</button>
+      </div>
+      <div class="lb-img-box">
+        <button class="lb-nav lb-prev" id="lb-prev" title="Previous (←)">‹</button>
+        <img id="lb-img" src="" alt="" />
+        <button class="lb-nav lb-next" id="lb-next" title="Next (→)">›</button>
+      </div>
+      <div class="lb-caption">
+        <div class="lb-cap-title" id="lb-title"></div>
+        <div class="lb-cap-desc" id="lb-desc"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERVIEW WALKTHROUGH MODAL -->
+  <div class="modal-bg" id="guide-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 style="font-size:19px;color:var(--text-bright);">🎯 10-Minute Interview Walkthrough Cheat-Card</h2>
+        <button class="btn" id="guide-close">✕ Close</button>
+      </div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">Use this quick cue sheet when screen-sharing or flipping through your portfolio live:</p>
+      <div class="panel" style="margin-bottom:10px;">
+        <h3>1. Opening Hook (30 sec)</h3>
+        <p>"I specialize in closing the loop between physics-based simulation and physical hardware—using FEA, CFD, and testing to catch failures before cutting metal, and extending that systems discipline to robotics and Edge AI."</p>
+      </div>
+      <div class="panel" style="margin-bottom:10px;">
+        <h3>2. Four "Engineering Maturity" Moments to Highlight</h3>
+        <ul>
+          <li><strong>e-BAJA:</strong> Click the <em>Front Hub (0.35)</em> &amp; <em>Rear Hub (0.56)</em> fail contours—show you caught 3 failures before CNC machining and upgraded to Al 7075-T6 based on your own ASTM E8/E466 tests.</li>
+          <li><strong>EV Battery Shield:</strong> Toggle the <em>Reconciliation Chart</em>—explain why you rejected your own reduced-order model once Abaqus/Explicit showed 29.5 mm non-arrest on the 3-layer stack.</li>
+          <li><strong>IIT Madras DMA:</strong> Show the <em>Confinement</em> &amp; <em>50 °C SIC</em> plots—explain where textbook bulk Prony and classical rubber elasticity break down on filled/confined polymers.</li>
+          <li><strong>ZF &amp; AssemblyGuard:</strong> Mention the <em>ATEX paint-booth gate</em> for ZF and trigger the <em>3-Frame Glare Flicker</em> button live on AssemblyGuard to prove noise rejection.</li>
+        </ul>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+        <button class="btn btn-primary" id="btn-copy-pitch">📋 Copy 30-Sec Pitch</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============== THEME TOGGLE ==============
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      btnTheme.textContent = isDark ? '🌙 Dark' : '☀ Light';
+      updateAllChartColors();
+    });
+
+    function scrollToProj(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ============== ROLE LENS SWITCHER ==============
+    const lensConfig = {
+      all: {
+        order: ['ebaja', 'shield', 'iitm', 'zf', 'ag'],
+        highlight: [],
+        pitch: '<strong>Full-Stack Mechanical Narrative:</strong> Every project closes the loop between analytical physics, numerical simulation, and physical hardware—from catching sub-unity FOS wheel-end failures before machining on an electric ATV, to reconciling explicit FEA vs. reduced-order crash models, characterizing rubber viscoelasticity at IIT Madras, simulating a dual-KUKA cell at ZF Wind Power, and deploying an Edge AI bolt-verification system.'
+      },
+      design: {
+        order: ['ebaja', 'shield', 'iitm', 'zf', 'ag'],
+        highlight: ['ebaja', 'shield'],
+        pitch: '<strong>Core Design / EV / Automotive Pitch (70% focus on Projects 01 &amp; 02):</strong> Led systems redesign of an electric ATV (-18.7% mass, +58.6% wheel torque, 3 pre-CNC FOS &lt; 1.0 failures caught, 360° gearbox contact FEA, 2-setup CNC DFMA) and engineered a 5-layer EV battery impact shield (33.3% lighter than 2.5 mm DP980) validated in Abaqus/Explicit.'
+      },
+      cae: {
+        order: ['shield', 'iitm', 'ebaja', 'zf', 'ag'],
+        highlight: ['shield', 'iitm'],
+        pitch: '<strong>CAE / R&amp;D / Simulation Pitch (70% focus on Projects 02 &amp; 03):</strong> Scripted nonlinear Abaqus/Explicit impact models with ductile damage &amp; element deletion (exposing non-conservative reduced-order screening), conducted NETZSCH DMA viscoelastic characterization &amp; Prony/SIC modeling at IIT Madras, and solved 360° frictional gearbox contact + k–ω SST CFD within workstation memory limits.'
+      },
+      mfg: {
+        order: ['zf', 'ag', 'ebaja', 'shield', 'iitm'],
+        highlight: ['zf', 'ag'],
+        pitch: '<strong>Robotics / Mfg / Industry 4.0 Pitch (70% focus on Projects 04 &amp; 05):</strong> Architected a dual-KUKA KR 120 R-3900 2K + LUCAS linear-rail painting cell with Siemens S7-1500 PLC &amp; Cognex 3D Vision at ZF Wind Power, and deployed a ₹17,300 Jetson Nano + YOLOv8 ONNX fastener-inspection unit with 15-frame temporal debouncing and AWS/Telegram observability.'
+      }
+    };
+
+    const projContainer = document.getElementById('projects-container');
+    document.querySelectorAll('.lens-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lens-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cfg = lensConfig[btn.dataset.lens];
+        document.getElementById('lens-pitch').innerHTML = cfg.pitch;
+        cfg.order.forEach(pid => {
+          const el = projContainer.querySelector(`[data-id="${pid}"]`);
+          if (el) {
+            projContainer.appendChild(el);
+            el.classList.toggle('highlighted', cfg.highlight.includes(pid));
+          }
+        });
+      });
+    });
+
+    // ============== TABS ==============
+    document.querySelectorAll('.tabs').forEach(group => {
+      const btns = group.querySelectorAll('.tab-btn');
+      const card = group.closest('.project-card');
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          card.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+          document.getElementById(btn.dataset.tab).classList.add('active');
+        });
+      });
+    });
+
+    // ============== GALLERY FILTER (E-BAJA) ==============
+    document.querySelectorAll('[data-gallery-filter="ebaja"] .g-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-gallery-filter="ebaja"] .g-filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('#gallery-ebaja .fig-card').forEach(c => {
+          c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
+        });
+      });
+    });
+
+    // ============== EV SHIELD INTERACTIVE STACK ==============
+    const shieldLayers = [
+      '<strong>1. PP/GF Strike Face (1.2 mm, ρ = 1.30 g/cm³):</strong> Corrosion- and abrasion-proof outer barrier bonded via 0.20 mm hot-melt polyolefin film (180–220 °C). Checked in Analysis A via 2D Hashin criteria and modeled with ductile damage + element deletion in Abaqus/Explicit.',
+      '<strong>2. DP980 Dual-Phase Steel (1.2 mm, 9.42 kg/m²):</strong> Most influential structural layer (35.8% variance contribution at 400 J). Carries 1,127–1,141 MPa peak stress, prevents local perforation, and spreads the concentrated impactor load across the honeycomb core.',
+      '<strong>3. Al 6061-T6 Hexagonal Honeycomb (7.6 mm, 18 mm cells, 0.20 mm foil):</strong> Explicitly modeled with S4R shell walls. Engages earlier than monolithic steel (40 J vs 27 J by 8 mm), lowering peak force 12–17% and lifting CFE from 35% to ~42%.',
+      '<strong>4. Microcellular Polypropylene (MPP) Foam (3.4 mm, ρ = 0.10 g/cm³):</strong> Volumetric-hardening crushable foam second-stage cushion (2.5 MPa yield → 35 MPa densification). Cuts 100 J rebound KE to 31 J and cushions high-energy 400 J pulses (to be confirmed in Phase 2 FEA).',
+      '<strong>5. PP/GF Back Skin (0.6 mm):</strong> Completes the hermetic underbody enclosure against water ingress, isolation faults, and hydrofluoric acid corrosion.',
+      '<strong>Critical Air Gap (13.0 mm Clearance):</strong> Governing design constraint—back-face dynamic intrusion must stay below 13.0 mm (12.5 mm Pareto target) so impactors never compress the cells.',
+      '<strong>Traction Battery Pouch Cells (&lt;16% Compressive Strain Threshold):</strong> Exceeding 16% cell strain fractures the microporous polymer separator, triggering internal short circuit (ISC) and thermal runaway (&gt;180 °C).'
+    ];
+    document.querySelectorAll('#shield-stack .stack-layer').forEach(el => {
+      el.addEventListener('click', () => {
+        document.querySelectorAll('#shield-stack .stack-layer').forEach(x => x.classList.remove('active'));
+        el.classList.add('active');
+        document.getElementById('shield-layer-detail').innerHTML = shieldLayers[+el.dataset.layer];
+      });
+    });
+
+    // ============== ZF SVG INTERACTIVITY ==============
+    const zfNotes = {
+      hmi: '<strong>HMI Monitoring &amp; Control Panel:</strong> Displays real-time booth environmental status, active robot path program, paint consumption, and fault alerts if any safety/vision interlock fails.',
+      plc: '<strong>Siemens SIMATIC S7-1500 PLC (Cell Master):</strong> Deterministic central controller enforcing the 6-gate safety sequence: booth interlocks → Cognex 3D pose confirmation → KUKA.Sim path readiness → synchronized dual-robot painting → auto-home.',
+      robot: '<strong>Dual KUKA KR 120 R-3900 2K + LUCAS Linear Rails:</strong> Synchronized left/right 6-axis robots on 7th-axis tracks validated in KUKA.Sim to maintain constant spray standoff, gun angle, and overlap across large multi-stage wind-turbine gearbox housings.',
+      vision: '<strong>Cognex 3D Vision + Booth Sensors:</strong> Verifies exact gearbox housing position and orientation on the stand before triggering spray paths; booth sensors monitor humidity, dirt/filtration, and ventilation.',
+      paint: '<strong>SAMES Kremlin Paint Pumps + SAMES P3000 Controllers:</strong> Closed-loop paint flowrate, viscosity, and shaping-air regulation eliminating operator-dependent sagging and overspray.'
+    };
+    document.querySelectorAll('.zf-node').forEach(node => {
+      node.addEventListener('click', () => {
+        document.getElementById('zf-node-detail').innerHTML = zfNotes[node.dataset.zf];
+      });
+    });
+
+    // ============== CHART.JS VISUALIZATIONS ==============
+    function chartColors() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      return {
+        text: dark ? '#cbd5e1' : '#334155',
+        grid: dark ? 'rgba(148,163,184,0.14)' : 'rgba(15,23,42,0.09)'
+      };
+    }
+
+    // 1. E-BAJA FOS Chart
+    const ctxEbaja = document.getElementById('chart-ebaja-fos');
+    const ebajaChart = new Chart(ctxEbaja, {
+      type: 'bar',
+      data: {
+        labels: ['Front Hub\nCornering', 'Rear Hub\nCornering', 'Steering Arm\nCurb Strike', 'Rear Hub\nMax Torque', 'Front Upright\nLocal Ear', 'Front Hub\nBrake/Bump', 'Front Upright\nCombined', 'Rear Upright\nCornering'],
+        datasets: [
+          {
+            label: 'Minimum FOS',
+            data: [0.35, 0.56, 0.64, 1.62, 1.76, 3.57, 4.92, 11.22],
+            backgroundColor: [
+              'rgba(244,63,94,0.85)', 'rgba(244,63,94,0.85)', 'rgba(244,63,94,0.85)',
+              'rgba(245,158,11,0.75)', 'rgba(245,158,11,0.75)',
+              'rgba(16,185,129,0.75)', 'rgba(16,185,129,0.75)', 'rgba(56,189,248,0.8)'
+            ],
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              afterLabel: ctx => ctx.raw < 1.0 ? 'STATUS: FAIL — Caught pre-CNC & redesigned' : (ctx.raw > 10 ? 'Over-built — Topology opt. candidate' : 'STATUS: PASS')
+            }
+          }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 12, title: { display: true, text: 'Min. Factor of Safety (Yield)', color: chartColors().text }, ticks: { color: chartColors().text }, grid: { color: chartColors().grid } },
+          x: { ticks: { color: chartColors().text, font: { size: 10.5 } }, grid: { display: false } }
+        }
+      },
+      plugins: [{
+        id: 'fosLine',
+        afterDraw(chart) {
+          const { ctx, chartArea: { left, right }, scales: { y } } = chart;
+          const yPos = y.getPixelForValue(1.0);
+          ctx.save();
+          ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+          ctx.beginPath(); ctx.moveTo(left, yPos); ctx.lineTo(right, yPos); ctx.stroke();
+          ctx.fillStyle = '#f43f5e'; ctx.font = '700 11px JetBrains Mono';
+          ctx.fillText('FOS = 1.0 Yield Limit', right - 138, yPos - 6);
+          ctx.restore();
+        }
+      }]
+    });
+
+    // 2. Shield Chart (Reconciliation / Sobol)
+    const ctxShield = document.getElementById('chart-shield');
+    let shieldChart = null;
+    function renderShieldChart(mode) {
+      if (shieldChart) shieldChart.destroy();
+      const c = chartColors();
+      if (mode === 'rec') {
+        shieldChart = new Chart(ctxShield, {
+          type: 'bar',
+          data: {
+            labels: ['1-Layer DP980\n(2.5B / 1.5C)', '3-Layer\n(No Steel)', '4-Layer\nHybrid', '5-Layer\nDual-Core'],
+            datasets: [
+              { label: 'Analysis B: Screening Intrusion (mm)', data: [4.4, 8.5, 5.3, 5.8], backgroundColor: 'rgba(148,163,184,0.65)', borderRadius: 5 },
+              { label: 'Analysis C: Abaqus/Explicit Travel (mm)', data: [12.8, 29.5, 12.3, 12.4], backgroundColor: ['rgba(56,189,248,0.85)', 'rgba(244,63,94,0.9)', 'rgba(16,185,129,0.85)', 'rgba(16,185,129,0.85)'], borderRadius: 5 }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: c.text, font: { size: 11 } } } },
+            scales: {
+              y: { beginAtZero: true, max: 32, title: { display: true, text: 'Displacement / Travel @ 100 J (mm)', color: c.text }, ticks: { color: c.text }, grid: { color: c.grid } },
+              x: { ticks: { color: c.text, font: { size: 11 } }, grid: { display: false } }
+            }
+          },
+          plugins: [{
+            id: 'airGapLine',
+            afterDraw(chart) {
+              const { ctx, chartArea: { left, right }, scales: { y } } = chart;
+              const yPos = y.getPixelForValue(13.0);
+              ctx.save();
+              ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+              ctx.beginPath(); ctx.moveTo(left, yPos); ctx.lineTo(right, yPos); ctx.stroke();
+              ctx.fillStyle = '#f59e0b'; ctx.font = '700 11px JetBrains Mono';
+              ctx.fillText('13 mm Cell Air-Gap Limit', right - 165, yPos - 6);
+              ctx.restore();
+            }
+          }]
+        });
+        document.getElementById('shield-chart-note').innerHTML = '<strong>Why Explicit FEA Governs:</strong> Reduced-order screening (Analysis B) predicted the steel-free 3-layer stack would safely arrest at 8.5 mm. Scripted <strong>Abaqus/Explicit (Analysis C)</strong> exposed local core tearing and non-arrest (<strong>29.5 mm travel, 46 J residual KE</strong>), superseding Analysis B and proving DP980 is essential.';
+      } else {
+        shieldChart = new Chart(ctxShield, {
+          type: 'bar',
+          data: {
+            labels: ['DP980 Thickness', 'Impact Energy Var.', 'Al-HC Core Thick.', 'DP980 Yield / UTS', 'MPP Foam Thick.'],
+            datasets: [{
+              label: 'Sobol Variance Contribution @ 400 J (%)',
+              data: [35.8, 32.1, 16.1, 12.4, 3.6],
+              backgroundColor: ['#f43f5e', '#a78bfa', '#38bdf8', '#f59e0b', '#10b981'],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { beginAtZero: true, max: 40, title: { display: true, text: 'Global Variance Contribution (%)', color: c.text }, ticks: { color: c.text }, grid: { color: c.grid } },
+              y: { ticks: { color: c.text, font: { size: 11 } }, grid: { display: false } }
+            }
+          }
+        });
+        document.getElementById('shield-chart-note').innerHTML = '<strong>Manufacturing Tolerance Guidance (10,000-Shot Monte Carlo @ 400 J):</strong> DP980 thickness drives <strong>35.8%</strong> of total intrusion variance—identifying steel gauge tolerance as the #1 variable to control during hot-press fabrication (screening reliability = 99.66%).';
+      }
+    }
+    let currentShieldMode = 'rec';
+    renderShieldChart('rec');
+    document.getElementById('btn-sh-rec').addEventListener('click', () => {
+      currentShieldMode = 'rec';
+      document.getElementById('btn-sh-rec').classList.add('active');
+      document.getElementById('btn-sh-sobol').classList.remove('active');
+      renderShieldChart('rec');
+    });
+    document.getElementById('btn-sh-sobol').addEventListener('click', () => {
+      currentShieldMode = 'sobol';
+      document.getElementById('btn-sh-sobol').classList.add('active');
+      document.getElementById('btn-sh-rec').classList.remove('active');
+      renderShieldChart('sobol');
+    });
+
+    // 3. IITM DMA Chart
+    const ctxIitm = document.getElementById('chart-iitm');
+    let iitmChart = null;
+    let currentDmaMode = 'freq';
+    function renderDmaChart(mode) {
+      if (iitmChart) iitmChart.destroy();
+      const c = chartColors();
+      if (mode === 'freq') {
+        iitmChart = new Chart(ctxIitm, {
+          type: 'line',
+          data: {
+            labels: ['0.1 Hz', '0.5 Hz', '1 Hz', '5 Hz', '10 Hz', '30 Hz', '50 Hz', '100 Hz'],
+            datasets: [
+              { label: "30 °C Storage Modulus E' (MPa, corrected)", data: [2.36, 2.45, 2.49, 2.57, 2.60, 2.66, 2.65, 2.55], borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.12)', tension: 0.3, fill: true },
+              { label: "50 °C Storage Modulus E' (MPa, softened ~10%)", data: [2.13, 2.22, 2.26, 2.33, 2.37, 2.42, 2.41, 2.31], borderColor: '#f43f5e', backgroundColor: 'rgba(244,63,94,0.08)', borderDash: [5,4], tension: 0.3, fill: false }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: c.text, font: { size: 11 } } } },
+            scales: {
+              y: { min: 2.0, max: 2.8, title: { display: true, text: "Storage Modulus E' (MPa)", color: c.text }, ticks: { color: c.text }, grid: { color: c.grid } },
+              x: { ticks: { color: c.text }, grid: { color: c.grid } }
+            }
+          }
+        });
+        document.getElementById('iitm-chart-note').innerHTML = '<strong>Frequency Sweep &amp; TTSP (Corrected 30 °C vs 50 °C):</strong> Storage modulus rises with frequency (restricted chain relaxation) and softens ~10% from 30 °C → 50 °C (filler-network weakening), validating Time–Temperature Superposition.';
+      } else if (mode === 'thick') {
+        iitmChart = new Chart(ctxIitm, {
+          type: 'bar',
+          data: {
+            labels: ['1000 µm (Bulk)\nProny: Excellent', '283 µm (Transitional)\nProny: Good', '40 µm (Thin Film)\nProny: FAILS'],
+            datasets: [
+              { label: '% Stress Relaxed', data: [8, 14, 50], backgroundColor: ['#10b981', '#f59e0b', '#f43f5e'], borderRadius: 6, yAxisID: 'y' },
+              { label: 'Relative Modulus (%)', data: [100, 31, 7], backgroundColor: 'rgba(56,189,248,0.75)', borderRadius: 6, yAxisID: 'y' }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: c.text, font: { size: 11 } } } },
+            scales: {
+              y: { beginAtZero: true, max: 105, title: { display: true, text: 'Percentage (%)', color: c.text }, ticks: { color: c.text }, grid: { color: c.grid } },
+              x: { ticks: { color: c.text, font: { size: 10.5 } }, grid: { display: false } }
+            }
+          }
+        });
+        document.getElementById('iitm-chart-note').innerHTML = '<strong>Thickness Confinement Effect (30 °C Stress Relaxation):</strong> Dropping thickness from 1000 µm → 40 µm collapses relative modulus to 7% and accelerates stress decay to 50%—where free-surface chain mobility breaks bulk Prony fits.';
+      } else {
+        iitmChart = new Chart(ctxIitm, {
+          type: 'line',
+          data: {
+            labels: ['Seg 1 Start\n(ε=1.1%)', 'Seg 1 End\n(Relax)', 'Seg 2 Start\n(ε=1.8%)', 'Seg 2 Mid\n(SIC Rise)', 'Seg 2 End\n(SIC Peak)', 'Seg 3 Jump\n(ε=2.6%)', 'Seg 4 End\n(Slow Decay)'],
+            datasets: [{
+              label: 'Stress Response @ 50 °C (kPa)',
+              data: [10, 3, 16, 25, 33, 35, 31],
+              borderColor: '#a78bfa', backgroundColor: 'rgba(167,139,250,0.16)', fill: true, tension: 0.2, pointRadius: 5
+            }]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: c.text, font: { size: 11 } } } },
+            scales: {
+              y: { beginAtZero: true, max: 40, title: { display: true, text: 'Stress (kPa)', color: c.text }, ticks: { color: c.text }, grid: { color: c.grid } },
+              x: { ticks: { color: c.text, font: { size: 10 } }, grid: { color: c.grid } }
+            }
+          }
+        });
+        document.getElementById('iitm-chart-note').innerHTML = '<strong>50 °C Multi-Step Strain-Induced Crystallization (SIC):</strong> Instead of relaxing, Segment 2 stress <em>grew</em> from 16 → 33 kPa at constant strain, permanently stiffening modulus from 0.91 → 1.27 MPa (+40%).';
+      }
+    }
+    renderDmaChart('freq');
+    document.querySelectorAll('[data-dma]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-dma]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentDmaMode = btn.dataset.dma;
+        renderDmaChart(currentDmaMode);
+      });
+    });
+
+    function updateAllChartColors() {
+      const c = chartColors();
+      ebajaChart.options.scales.y.ticks.color = c.text;
+      ebajaChart.options.scales.y.title.color = c.text;
+      ebajaChart.options.scales.y.grid.color = c.grid;
+      ebajaChart.options.scales.x.ticks.color = c.text;
+      ebajaChart.update();
+      renderShieldChart(currentShieldMode);
+      renderDmaChart(currentDmaMode);
+    }
+
+    // ============== ASSEMBLYGUARD SIMULATOR ==============
+    let buf = Array(15).fill(6);
+    let streak = 0;
+    let alertCount = 0;
+    let frameNo = 15;
+    const simStrip = document.getElementById('sim-strip');
+    const simLog = document.getElementById('sim-log');
+
+    function calcMode(arr) {
+      const freq = {};
+      arr.forEach(v => freq[v] = (freq[v] || 0) + 1);
+      let best = arr[0], maxF = 0, tie = false;
+      Object.entries(freq).forEach(([k, f]) => {
+        if (f > maxF) { maxF = f; best = Number(k); tie = false; }
+        else if (f === maxF) tie = true;
+      });
+      return tie ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : best;
+    }
+
+    function addLog(msg, color = '#94a3b8') {
+      const div = document.createElement('div');
+      div.style.color = color;
+      div.textContent = msg;
+      simLog.prepend(div);
+      while (simLog.children.length > 14) simLog.removeChild(simLog.lastChild);
+    }
+
+    function renderSim() {
+      simStrip.innerHTML = '';
+      buf.forEach(v => {
+        const d = document.createElement('div');
+        d.className = 'sim-cell ' + (v === 6 ? 'ok' : (v < 6 ? 'miss' : 'extra'));
+        d.textContent = v;
+        simStrip.appendChild(d);
+      });
+      const m = calcMode(buf);
+      document.getElementById('sim-mode').textContent = m;
+      document.getElementById('sim-streak').textContent = `${streak} / 15`;
+      document.getElementById('sim-alerts').textContent = alertCount;
+      const badge = document.getElementById('sim-badge');
+      if (m === 6) {
+        badge.className = 'pill emerald'; badge.textContent = 'STATUS: OK (6/6)';
+      } else {
+        badge.className = 'pill crimson'; badge.textContent = `STATUS: MISSING (${m}/6)`;
+      }
+    }
+
+    function pushFrame(rawVal, note = '') {
+      frameNo++;
+      buf.shift();
+      buf.push(rawVal);
+      const m = calcMode(buf);
+      if (m === 6) {
+        streak = 0;
+        if (note) addLog(`[F#${frameNo}] raw=${rawVal} → mode=6 | ${note}`, '#10b981');
+      } else {
+        streak++;
+        if (streak >= 15) {
+          alertCount++;
+          streak = 0;
+          addLog(`[F#${frameNo}] ALERT FIRED #${alertCount}: MISSING ${6 - m} bolt(s) → Async POST /api/anomaly + Telegram sendPhoto`, '#f43f5e');
+        } else if (note) {
+          addLog(`[F#${frameNo}] raw=${rawVal} → mode=${m} | streak=${streak}/15 (${note})`, '#f59e0b');
+        }
+      }
+      renderSim();
+    }
+
+    document.getElementById('sim-ok').addEventListener('click', () => {
+      for (let i = 0; i < 5; i++) pushFrame(6, i === 4 ? 'Normal 6/6 stream stabilized' : '');
+    });
+    document.getElementById('sim-glare').addEventListener('click', () => {
+      pushFrame(5, 'Transient glare drop — suppressed by 15-frame mode filter');
+      pushFrame(5);
+      pushFrame(5);
+      pushFrame(6, 'Recovered — 0 false alarms!');
+    });
+    document.getElementById('sim-miss').addEventListener('click', () => {
+      for (let i = 0; i < 15; i++) pushFrame(5, i === 7 ? 'Mode flipped to 5/6, counting confirmation streak...' : '');
+    });
+    document.getElementById('sim-reset').addEventListener('click', () => {
+      buf = Array(15).fill(6); streak = 0; alertCount = 0; frameNo = 15;
+      simLog.innerHTML = '';
+      addLog('[INIT] BoltGuard headless ONNX Runtime ready | REQUIRED_BOLTS=6 | SMOOTH_WINDOW=15 | CONFIRM_FRAMES=15', '#38bdf8');
+      renderSim();
+    });
+    addLog('[INIT] BoltGuard headless ONNX Runtime ready | REQUIRED_BOLTS=6 | SMOOTH_WINDOW=15 | CONFIRM_FRAMES=15', '#38bdf8');
+    renderSim();
+
+    // ============== LIGHTBOX ==============
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbTitle = document.getElementById('lb-title');
+    const lbDesc = document.getElementById('lb-desc');
+    const lbCounter = document.getElementById('lb-counter');
+    let lbItems = [];
+    let lbIdx = 0;
+
+    function openLightbox(items, idx) {
+      lbItems = items; lbIdx = idx;
+      showLbSlide();
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function showLbSlide() {
+      const it = lbItems[lbIdx];
+      lbImg.src = it.dataset.src;
+      lbImg.alt = it.dataset.title;
+      lbTitle.textContent = it.dataset.title;
+      lbDesc.textContent = it.dataset.desc;
+      lbCounter.textContent = `${lbIdx + 1} / ${lbItems.length}`;
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.fig-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const grp = card.dataset.lbGroup;
+        const visible = Array.from(document.querySelectorAll(`.fig-card[data-lb-group="${grp}"]:not(.hidden)`));
+        openLightbox(visible, visible.indexOf(card));
+      });
+    });
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    document.getElementById('lb-prev').addEventListener('click', () => { lbIdx = (lbIdx - 1 + lbItems.length) % lbItems.length; showLbSlide(); });
+    document.getElementById('lb-next').addEventListener('click', () => { lbIdx = (lbIdx + 1) % lbItems.length; showLbSlide(); });
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') { lbIdx = (lbIdx - 1 + lbItems.length) % lbItems.length; showLbSlide(); }
+      if (e.key === 'ArrowRight') { lbIdx = (lbIdx + 1) % lbItems.length; showLbSlide(); }
+    });
+
+    // ============== INTERVIEW GUIDE MODAL ==============
+    const guideModal = document.getElementById('guide-modal');
+    document.getElementById('btn-guide').addEventListener('click', () => guideModal.classList.add('open'));
+    document.getElementById('guide-close').addEventListener('click', () => guideModal.classList.remove('open'));
+    guideModal.addEventListener('click', e => { if (e.target === guideModal) guideModal.classList.remove('open'); });
+    document.getElementById('btn-copy-pitch').addEventListener('click', () => {
+      const txt = "I'm Ramkumar, a Mechanical Engineering undergraduate at PSG College of Technology. My work spans the complete engineering V-model—leading CAD/CAE and failure-driven redesign for our electric BAJA ATV (catching 3 pre-CNC sub-unity FOS failures and cutting kerb mass by 18.7%), scripting Abaqus/Explicit crash models for a 5-layer EV battery impact shield, conducting DMA viscoelastic research at IIT Madras, simulating a dual-KUKA robotic painting cell at ZF Wind Power, and deploying an Edge AI bolt-inspection unit on NVIDIA Jetson Nano.";
+      navigator.clipboard?.writeText(txt);
+      document.getElementById('btn-copy-pitch').textContent = '✓ Copied to Clipboard!';
+      setTimeout(() => document.getElementById('btn-copy-pitch').textContent = '📋 Copy 30-Sec Pitch', 2000);
+    });
+  </script>
+</body>
+</html>
